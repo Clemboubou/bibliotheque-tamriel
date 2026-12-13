@@ -1,0 +1,9 @@
+BT.fragment("yl",{"ylanie":"1wr.760!92r",
+"ylara":"5gv!5gv",
+"ylbore":"45v!45v",
+"yldzuun":"2sy.cw",
+"ylekilnu":"9p1",
+"ylgar":"yq.7st!yq",
+"ylgermet":"yt!yt",
+"ylliolos":"2c7!2c7",
+"yllothon":"9ok!9ok"});

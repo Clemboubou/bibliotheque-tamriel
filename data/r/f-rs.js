@@ -1,0 +1,12 @@
+BT.fragment("rs",{"rs":"48r.4ex",
+"rsengtttoffyolin":"9ia",
+"rsengtttoffyolinfosdig":"9i8.1.1.1",
+"rsjsrrsn":"7xr",
+"rso":"9i8.1.1.1",
+"rsolignah":"2kb",
+"rspect":"7c8",
+"rsvwgnv":"7xr",
+"rsweovnau":"9i8.1.1.1",
+"rsxinofsp":"44p",
+"rsytbbbaiaynkyyh":"9i9",
+"rsytbbbaiaynkyyhchslrt":"9i8.1.1.1"});

@@ -1,0 +1,13 @@
+BT.fragment("vy",{"vyctorelle":"2zs.xc!2zs.xc",
+"vyctorielle":"3x4",
+"vyhgfktlxaqb":"7xr",
+"vying":"rt.9o.29h.4g1.4j.gx.93.lk",
+"vykand":"42h.3hn.6!7ka",
+"vykosa":"15u.1nr.as.j8.27.ir.3w8.j5.mq!2tl.u0.27.ir.4fd",
+"vylmb":"7s8",
+"vylmrgv":"7s8",
+"vyn":"gl.16k.ad.oh.v5.61r",
+"vyneshala":"2w1",
+"vyrkytt":"25g.20s!468",
+"vyrlytt":"25g!25g",
+"vyrsago":"9t2"});

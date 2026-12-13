@@ -1,0 +1,13 @@
+BT.fragment("bj",{"bjareki":"468",
+"bjarfrud":"1t9",
+"bjarnus":"6hq.1.1.1.1.1.1.1.1.1.1.1.1.1.1",
+"bjenost":"29y!29y",
+"bjersen":"1pc",
+"bjord":"34l!34l",
+"bjormund":"jb.2m.qd.7.12f.7eb!1ca.12m.7eb",
+"bjorn":"jv.121.1d1.4ez.1i",
+"bjornolfr":"3t6!3t6",
+"bjoulsae":"dp.ee.78.iw.7w.3v.in.l.4j.xd.qu.21.1ct.2l3.2n.4s.9g.124.4.24!zb.qs.rm.331.442.28",
+"bjoulsaer":"8d8",
+"bjoulsea":"45w",
+"bjousae":"8mo"});

@@ -1,0 +1,11 @@
+BT.fragment("ff",{"ffelon":"1v.62.k0.1.da.1bx.1.s6.re.1.2.1h8.1za.19w.ad.2t.l9.3o!2h5.1.1jl.50t.o2.3o",
+"ffer":"1uk.2am.3tm.ow!1uk.648.ow",
+"ffffinirai":"3e2",
+"fffrango":"2eh",
+"ffinissshhh":"3e2",
+"ffleon":"9pm!9pm",
+"ffloulke":"23h",
+"ffoulke":"23h",
+"ffre":"fv.1e.s.7.e.11.12.h.2j.12.1.1q.f.4q.8.1o.9v.1j.4w.1v.3y.15.1j.a.3u.t.1j.13.n.w.22.q.c6.6s.7.3h.22.47.w.4g.l.12.28.1j.m.3.1e.9.41.f.1b.3.1g.4u.j6.q.b.c.2.b.3m.1g.xg.f.h.d.o.hm.1m.ow.3.3.f9.1.1.1.1.1.1.1.1.1.1.1.1.1.1.m.3.rv.1.2.9n.2.q.1.2c.4k.6.4p.6h.5r.39.2g.1.1n.h.56.6o.3i.2k.u.1.1.1.1.2j.4z.3w.1k.h.4g!xj.m3.15.1t.7w.fu.6z.5j.fj.7h.q9.1n1.1m.p2.187.1.2.af.2d.9f.6h.90.4l.fc.2k.u.1.1.1.1.7i.5g.h.4g",
+"ffrine":"83c",
+"ffydnw":"9i8.1.1.1"});

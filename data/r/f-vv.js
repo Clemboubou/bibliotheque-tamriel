@@ -1,0 +1,10 @@
+BT.fragment("vv",{"vvardefell":"2ge",
+"vvardelfell":"8uw",
+"vvardenfel":"29.2es.qz.2gn.2ol.ho.8m!8uw",
+"vvardenfell":"7.2.11.z.12.4.1r.7.1.21.g.8n.45.2s.9.5e.1.1.2p.y.o.16.p.16.38.1v.1.1q.6z.28.30.6.19.6.f.1.3h.1b.1r.z.17.16.2.1w.c.t.3k.24.6.d.1w.2z.2c.1s.s.x.9.2.m.6.n.2.c.2.3f.4t.1v.5.12.6.7y.75.1m.h.1c.w.5g.18.s.p.72.2b.r.15.d.v.s.2j.b.f.x.1v.10.3.18.2d.55.1.1b.1.12o.m.1.2b.2t.3.p.e.6.ex.1.1.1.1.1.1.1.1.1.1.1.1.1.1.zb.17.v.g.5p.5.i.3f.1u.2.u.1b.i.z.6.56.5.2c.2z.1y.g.3c.f.2v.2i.18.3a.b.1d.18.1i.26.c.4m.1q.5w.8m.5a.2d.21.9.13.15.2.33.z.2a.3.a.1.3.i.3i.e!7.2.11.3w.8.2h.8n.6x.9.5f.2q.9q.dy.6t.2q.17.16.2.6l.24.j.4v.44.1p.x.6.cj.ii.w.5g.c2.3w.2j.q.x.1v.10.3.30i.6s.e9.b6.5s.18.7o.2i.6c.5w.8m.5a.2d.3d.17.42.2n.m.3i",
+"vvardvark":"1xg.5.22n.1i7.51.em.8.xs.6!1xg.3kz",
+"vvardvarks":"i7.1mg!i7",
+"vvas":"7xr",
+"vverm":"21z",
+"vvw":"7xr!7xr",
+"vvwrh":"7xr"});

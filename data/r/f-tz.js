@@ -1,0 +1,9 @@
+BT.fragment("tz",{"tzandri":"88h!88h",
+"tzel":"bl.2pv.5kb.xo.5!bl",
+"tzenzin":"9hx",
+"tzilnech":"440",
+"tzinghalis":"8c.wv.21c.2c6.43.1to.b5",
+"tzinik":"38m.1.1.4ff!38m.2.4ff",
+"tzirzhalir":"7hg",
+"tzsfhk":"44p",
+"tzuzo":"398"});

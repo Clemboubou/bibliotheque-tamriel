@@ -1,0 +1,614 @@
+/* Bibliothèque de Tamriel — direction artistique « Runeterra » (chargée en dernier).
+   Modèle : map.leagueoflegends.com et universe.leagueoflegends.com (relevé sur les pages de Riot, 13/12/2026).
+   Principes : un seul fond bleu nuit uni, pas de dégradé ; crème et gris pour le texte, l'or seulement en accent ;
+   pas de boîtes ni de cadres autour des blocs ; titres et texte en Shantell Sans ;
+   mises en page libres : grands vides, colonnes décalées, filets à losanges.
+   Contrastes (WCAG 2.2) sur #010A13 : crème #F0E6D2 16,0:1 · gris #A09B8C 7,4:1 · discret #8C877A 5,6:1 · or texte #CDBE91 10,9:1.
+   Thème clair (« Parchemin ») gardé pour le confort : mêmes formes, encre sur papier.
+   Polices locales (OFL, Fontsource) : Shantell Sans (écriture à la main) partout : titres, lecture, interface — une seule famille (13/12/2026) ; Inter seulement pour l'option « Droite » du confort. Tailles en rem. */
+
+/* ---------- Polices locales ---------- */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/inter-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("fonts/inter-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: "Shantell Sans"; font-weight: 400; font-display: swap; src: url("fonts/shantell-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Shantell Sans"; font-weight: 400; font-display: swap; src: url("fonts/shantell-sans-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Shantell Sans"; font-weight: 500; font-display: swap; src: url("fonts/shantell-sans-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Shantell Sans"; font-weight: 500; font-display: swap; src: url("fonts/shantell-sans-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Shantell Sans"; font-weight: 600; font-display: swap; src: url("fonts/shantell-sans-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Shantell Sans"; font-weight: 600; font-display: swap; src: url("fonts/shantell-sans-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Shantell Sans"; font-weight: 700; font-display: swap; src: url("fonts/shantell-sans-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Shantell Sans"; font-weight: 700; font-display: swap; src: url("fonts/shantell-sans-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Shantell Sans"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/shantell-sans-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- Jetons : Parchemin (clair, au choix) ---------- */
+:root, :root[data-theme="light"] {
+  --fond: #F0E6D2; --papier: #F0E6D2; --papier-2: #E6DAC2;
+  --encre: #1E2328; --encre-2: #4A4740; --encre-3: #5E5A50;
+  --filet: #CDBE91; --filet-2: #DED2B6;
+  --rubrique: #6B5420; --rubrique-doux: #6B542014; --or: #8A6D2F; --or-vif: #C8AA6E; --bronze: #6B5420;
+  --marque: #E4D29E; --ombre: none;
+  --actif-fond: #1E2328; --actif-texte: #F0E6D2;
+  --vignette: transparent;
+  --c-canon: #2D6048; --c-canon-f: transparent; --c-peuple: #6E4A1C; --c-peuple-f: transparent; --c-deduction: #2E4E72; --c-deduction-f: transparent;
+  --c-horsjeu: #5A3F78; --c-horsjeu-f: transparent; --c-theorie: #4A4740; --c-theorie-f: transparent;
+  --ere-aube: var(--rubrique); --ere-merethique: var(--rubrique); --ere-1e: var(--rubrique); --ere-2e: var(--rubrique); --ere-3e: var(--rubrique); --ere-4e: var(--rubrique);
+  --titre: "Shantell Sans", "Segoe Print", "Comic Sans MS", cursive;
+  --serif: "Shantell Sans", "Segoe Print", "Comic Sans MS", cursive;
+  /* interface en écriture à la main (Shantell Sans) ; Inter reste pour la bascule « sans » */
+  --sans: "Shantell Sans", "Segoe Print", "Comic Sans MS", cursive;
+  --citation: "Shantell Sans", "Segoe Print", "Comic Sans MS", cursive;
+  --e-police: var(--serif);
+  --rayon: 0;
+  color-scheme: light;
+}
+/* ---------- Jetons : Runeterra (sombre, par défaut) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #010A13; --papier: #010A13; --papier-2: #0A141E;
+    --encre: #F0E6D2; --encre-2: #A09B8C; --encre-3: #8C877A;
+    --filet: #1E2328; --filet-2: #141A21;
+    --rubrique: #CDBE91; --rubrique-doux: #CDBE9112; --or: #C8AA6E; --or-vif: #C8AA6E; --bronze: #785A28;
+    --marque: #463714; --ombre: none;
+    --actif-fond: #1E2328; --actif-texte: #F0E6D2;
+    --vignette: transparent;
+    --c-canon: #9FCDB4; --c-canon-f: transparent; --c-peuple: #D9BE8E; --c-peuple-f: transparent; --c-deduction: #A3BEDB; --c-deduction-f: transparent;
+    --c-horsjeu: #BDA9D8; --c-horsjeu-f: transparent; --c-theorie: #A09B8C; --c-theorie-f: transparent;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fond: #010A13; --papier: #010A13; --papier-2: #0A141E;
+  --encre: #F0E6D2; --encre-2: #A09B8C; --encre-3: #8C877A;
+  --filet: #1E2328; --filet-2: #141A21;
+  --rubrique: #CDBE91; --rubrique-doux: #CDBE9112; --or: #C8AA6E; --or-vif: #C8AA6E; --bronze: #785A28;
+  --marque: #463714; --ombre: none;
+  --actif-fond: #1E2328; --actif-texte: #F0E6D2;
+  --vignette: transparent;
+  --c-canon: #9FCDB4; --c-canon-f: transparent; --c-peuple: #D9BE8E; --c-peuple-f: transparent; --c-deduction: #A3BEDB; --c-deduction-f: transparent;
+  --c-horsjeu: #BDA9D8; --c-horsjeu-f: transparent; --c-theorie: #A09B8C; --c-theorie-f: transparent;
+  color-scheme: dark;
+}
+/* le livre ouvert du lecteur garde le fond de la page (pas de cuir ni de papier jauni) */
+:root { --cuir-1: var(--fond); --cuir-2: var(--fond); --tranche: var(--filet); --papier-livre: var(--fond); }
+:root[data-police="sans"] { --serif: "Inter", "Segoe UI", system-ui, Arial, sans-serif; --titre: var(--serif); --sans: var(--serif); --citation: var(--serif); --e-police: var(--serif); }
+:root[data-police="lisible"] { --serif: "Atkinson Hyperlegible", Verdana, Tahoma, "DejaVu Sans", sans-serif; --e-police: var(--serif); --titre: var(--serif); --citation: var(--serif); }
+:root[data-police="serif"] { --e-police: var(--serif); }
+
+/* ---------- Base : fond uni ---------- */
+body {
+  font: 400 1rem/1.65 var(--sans); letter-spacing: normal;
+  background: var(--fond); background-image: none; color: var(--encre);
+}
+::selection { background: var(--marque); color: var(--encre); }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+html { scroll-padding-top: 6rem; }
+/* taille de base qui suit l'écran : 16 px jusqu'à 1 700 px de large, ≈ 20 px sur un écran de 2 560 px.
+   Sans ça, le site flotte, minuscule, au milieu d'un grand écran. Le zoom du navigateur reste respecté (rem). */
+html { font-size: clamp(100%, calc(.5vw + .5rem), 130%); }
+h1, h2, h3 { font-family: var(--titre); }
+
+/* Filet de Riot : trait fin, losange au milieu et aux bouts */
+.filet-or, .filet-orne {
+  position: relative; height: 1px; border: 0; margin: 1.6rem auto; max-width: 26rem; color: transparent; font-size: 0; overflow: visible;
+  background: var(--filet);
+}
+.filet-or::before, .filet-orne::before, .filet-or::after, .filet-orne::after {
+  content: ""; position: absolute; top: -3px; width: 5px; height: 5px; border: 1px solid var(--or); transform: rotate(45deg); background: var(--fond);
+}
+.filet-or::before, .filet-orne::before { left: -3px; }
+.filet-or::after, .filet-orne::after { right: -3px; }
+
+/* ---------- En-tête : posé sur la page, sans barre ---------- */
+.entete-site {
+  position: sticky; top: 0; z-index: 30; gap: 1.6rem; padding: .7rem clamp(1rem, 3.5vw, 3rem);
+  background: var(--fond); backdrop-filter: none; border-bottom: 1px solid var(--filet); box-shadow: none;
+}
+.marque { gap: .7rem; }
+.marque-ico { color: var(--or); width: 1.5rem; height: 1.5rem; }
+.marque-texte { font-family: var(--titre); font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--encre); }
+.marque-de { font-family: var(--titre); font-weight: 500; font-style: italic; text-transform: none; letter-spacing: .02em; color: var(--encre-2); }
+.nav { gap: .2rem 1.6rem; flex-wrap: wrap; }
+.nav a {
+  position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .1rem; border: 0; border-radius: 0; background: none;
+  font: 700 .82rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); box-shadow: none;
+}
+.nav a:hover { background: none; color: var(--encre); }
+.nav a[aria-current="page"] { background: none; color: var(--encre); border: 0; box-shadow: none; }
+.nav a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 50%; bottom: .25rem; width: 5px; height: 5px; margin-left: -3px; background: var(--or); transform: rotate(45deg);
+}
+.bouton-ico { min-width: 2.75rem; min-height: 2.75rem; border: 0; border-radius: 0; background: none; color: var(--encre-2); }
+.bouton-ico:hover { border: 0; color: var(--encre); background: none; }
+.bouton-ico[aria-pressed="true"], .bouton-ico[aria-expanded="true"] { border: 0; color: var(--or); background: none; }
+
+/* ---------- Accueil : grand titre, carte en biais à droite ---------- */
+.accueil-hero {
+  position: relative; max-width: 100rem; margin: 0 auto; padding: clamp(1.2rem, 2.8vw, 2.1rem) clamp(1rem, 4.5vw, 4.5rem) 0;
+  isolation: isolate;
+}
+.accueil-hero[hidden] { display: none; }
+.accueil-hero::after {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; width: min(50%, 44rem);
+  background: url("carte/fond-tamriel.webp") 42% 30% / 175% auto no-repeat;
+  clip-path: polygon(26% 0, 100% 0, 100% 100%, 8% 100%);
+  opacity: .7;
+}
+.surtitre { margin: 0; font: 700 .8rem var(--titre); letter-spacing: .32em; text-transform: uppercase; color: var(--rubrique); }
+.accueil-hero h1 {
+  margin: .35rem 0 0; font: 700 clamp(2.2rem, 4.6vw, 3.5rem)/1 var(--titre); letter-spacing: .01em; color: var(--encre);
+}
+.hero-sous { margin: .6rem 0 0; max-width: 42rem; font-size: 1rem; color: var(--encre-2); }
+
+/* ---------- Recherche : un trait, pas de cadre ---------- */
+/* champ et bascule sur une ligne, sous le titre */
+.recherche { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .4rem 2.4rem; max-width: 100rem; padding: 1.1rem clamp(1rem, 4.5vw, 4.5rem) .3rem; }
+.recherche[hidden] { display: none; }
+.recherche > :not(.champ-recherche):not(.sous-recherche) { flex: 1 0 100%; }
+.champ-recherche { flex: 0 1 30rem; }
+.champ-recherche { min-width: 0; } .champ-recherche input { min-width: 0; width: 100%; }
+@media (max-width: 40rem) { .champ-recherche { flex-basis: 100%; } }
+.champ-recherche {
+  max-width: 40rem; border: 0; border-bottom: 1px solid var(--encre-3); border-radius: 0; background: none; box-shadow: none; padding: .2rem 0;
+}
+.champ-recherche:focus-within { border-color: var(--or); box-shadow: none; }
+#q { font: 400 1.2rem var(--titre); min-height: 2.75rem; color: var(--encre); }
+#q::placeholder { color: var(--encre-3); font-style: italic; }
+.raccourci { border-color: var(--filet); border-radius: 0; }
+.sous-recherche { margin-top: 0; justify-content: flex-start; gap: 1.6rem; }
+.suggestions { justify-content: flex-start; }
+.bascule, .bouton-filtres, .puce { border-radius: 0; }
+.bascule { border: 0; background: none; padding: 0; gap: 1.4rem; }
+.bascule button {
+  min-height: 2.75rem; padding: 0; border-radius: 0; border-bottom: 2px solid transparent; background: none;
+  font: 600 .95rem var(--titre); color: var(--encre-2);
+}
+.bascule button[aria-pressed="true"] { background: none; color: var(--encre); border-bottom-color: var(--or); }
+.bascule button:disabled { opacity: .4; }
+.bouton-filtres {
+  min-height: 2.75rem; border: 0; background: none; padding: 0; gap: .5rem;
+  font: 700 .82rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre);
+}
+.pastille { background: var(--or); color: var(--fond); border-radius: 0; }
+
+/* ---------- Cadres retirés : plus de boîtes dorées ---------- */
+.porte, .ere-onglet, .encyclo-trouve, .reprendre, .suite, .colonne, .confort {
+  border: 0; box-shadow: none; background: none;
+}
+.porte::before, .porte::after, .suite::before, .suite::after { content: none; }
+
+/* ---------- Frise des ères : une ligne, des sigles qui flottent ---------- */
+.cockpit { max-width: 100rem; margin: 1.2rem auto 0; padding: 0 clamp(1rem, 4.5vw, 4.5rem); container: cockpit / inline-size; }
+.cockpit[hidden] { display: none; }
+.frise {
+  position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: .4rem 1rem;
+  margin: .6rem 0 1.2rem; padding-top: 1.1rem;
+}
+.frise[hidden] { display: none; }
+.frise::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--filet); }
+.ere-onglet {
+  position: relative; display: grid; gap: .1rem; justify-items: start; text-align: left; cursor: pointer;
+  padding: .2rem 0; border: 0; border-radius: 0; background: none; color: var(--encre); font: inherit; min-height: 2.75rem;
+}
+.ere-onglet:nth-child(even) { margin-top: .9rem; }
+.ere-onglet::before {
+  content: ""; position: absolute; left: 0; top: calc(-1.1rem - 4px); width: 7px; height: 7px; transform: rotate(45deg);
+  background: var(--fond); border: 1px solid var(--encre-3);
+}
+.ere-onglet:nth-child(even)::before { top: calc(-2rem - 4px); }
+.ere-onglet:hover { background: none; }
+.ere-onglet:hover .ere-sigle { color: var(--encre); }
+.ere-onglet[aria-pressed="true"] { background: none; outline: 0; }
+.ere-onglet[aria-pressed="true"]::before { background: var(--or); border-color: var(--or); }
+.ere-onglet:focus-visible { outline: 2px solid var(--or); outline-offset: 4px; }
+.ere-sigle { font: 500 clamp(1.25rem, 1.6vw, 1.5rem)/1 var(--titre); letter-spacing: .04em; color: var(--encre-3); font-variant-numeric: lining-nums; }
+.ere-onglet[aria-pressed="true"] .ere-sigle { color: var(--encre); }
+.ere-nom { font: 700 .82rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); margin-top: .35rem; }
+.ere-meta { display: flex; flex-wrap: wrap; gap: 0 .4rem; font-size: .8rem; color: var(--encre-3); }
+.ere-n::after { content: " ·"; }
+
+/* ---------- Récit et fiches : deux colonnes décalées, sans cadre ---------- */
+.portes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 5rem; align-items: start; }
+.portes[hidden] { display: none; }
+@container cockpit (min-width: 52rem) {
+  .portes { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .porte-fiches { margin-top: 1.4rem; }
+}
+.porte { display: block; padding: 0; border-radius: 0; min-width: 0; }
+.porte-recit { border-top: 0; }
+.porte-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1.4rem; margin-bottom: .5rem; }
+.porte-tete[hidden] { display: none; }
+.porte-tete h2, .porte-oeuvres {
+  display: inline-flex; align-items: baseline; gap: .6rem; margin: 0;
+  font: 700 1.55rem/1.1 var(--titre); letter-spacing: .03em; text-transform: uppercase; color: var(--encre);
+}
+.porte-tete h2 .ico, .porte-oeuvres .ico { display: none; }
+.porte-lien, .porte-plus a {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem;
+  font: 700 .82rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--rubrique); text-decoration: none;
+}
+.porte-lien:hover, .porte-plus a:hover { color: var(--encre); }
+.porte-chapitres { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.porte-chapitres a {
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: .1rem 1rem; align-items: baseline;
+  min-height: 2.75rem; padding: .5rem 0; color: var(--encre); text-decoration: none; border: 0;
+}
+.porte-chapitres li + li a { border-top: 1px solid var(--filet-2); }
+.porte-chapitres a:hover { background: none; }
+.porte-chapitres a:hover .ch-titre { color: var(--rubrique); }
+.porte-chapitres .ch-num { font: 500 .78rem var(--sans); letter-spacing: .16em; color: var(--encre-3); text-align: left; font-variant-numeric: tabular-nums; }
+.porte-chapitres .ch-num::before { content: "0"; }
+.porte-chapitres li:nth-child(n+10) .ch-num::before { content: none; }
+.ch-titre { font: 600 1.15rem/1.25 var(--titre); }
+.ch-date { display: block; font: 700 .82rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-3); margin-top: .25rem; }
+.etat { font: 700 .82rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-3); }
+.types { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-bottom: .5rem; border-bottom: 1px solid var(--filet); }
+.types[hidden] { display: none; }
+.type-choix {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0; margin-bottom: -1px; cursor: pointer;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--encre-2); font: 600 .95rem var(--titre);
+}
+.type-choix .ico { display: none; }
+.type-choix:hover { color: var(--encre); }
+.type-choix[aria-pressed="true"] { background: none; color: var(--encre); border-bottom-color: var(--or); font-weight: 700; }
+/* les noms coulent comme une phrase, sans cases */
+.porte-fiches-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: center; }
+.porte-fiches-liste li { display: inline-flex; align-items: center; }
+.porte-fiches-liste a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; border-radius: 0; background: none;
+  text-decoration: none; color: var(--encre);
+}
+.porte-fiches-liste a:hover { color: var(--rubrique); background: none; border: 0; }
+.fiche-nom { font: 500 1.12rem var(--titre); }
+.porte-plus { margin: .8rem 0 0; }
+@container cockpit (max-width: 40rem) {
+  .frise { gap: .2rem .9rem; justify-content: flex-start; }
+  .ere-onglet:nth-child(even) { margin-top: 0; }
+  .ere-onglet:nth-child(even)::before { top: calc(-1.1rem - 4px); }
+  .ere-n { display: none; }
+  .ere-sigle { font-size: 1.15rem; letter-spacing: 0; overflow-wrap: anywhere; }
+}
+/* Chapitre sur grand écran : titre, date et chapeau fixés à gauche, le texte à droite (mesure de lecture gardée) */
+@media (min-width: 72rem) {
+  .recit[data-chapitre] {
+    display: grid; grid-template-columns: minmax(16rem, 26rem) minmax(0, 64ch); column-gap: clamp(3rem, 7vw, 8rem);
+    justify-content: center; max-width: none; padding-top: 2.4rem;
+  }
+  .recit[data-chapitre][hidden] { display: none; }
+  .ch-cote { position: sticky; top: 6.5rem; align-self: start; }
+  .ch-cote .ch-tete h1 { font-size: clamp(2.1rem, 3.4vw, 3.2rem); line-height: 1.05; }
+  .ch-cote .outils-lecture { justify-content: flex-start; margin: .6rem 0 1.4rem; }
+  .ch-corps > .bloc:first-child { margin-top: 0; }
+}
+/* Frise du sommaire (colonne étroite) : trois ères par ligne, chacune sous son propre filet */
+.sommaire .frise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1.4rem; padding-top: 0; }
+.sommaire .frise::before { content: none; }
+.sommaire .ere-onglet, .sommaire .ere-onglet:nth-child(even) { margin-top: 0; padding-top: 1.1rem; border-top: 1px solid var(--filet); }
+.sommaire .ere-onglet::before, .sommaire .ere-onglet:nth-child(even)::before { top: -4px; }
+.sommaire h1 { font-size: clamp(2rem, 4.6vw, 3rem); }
+.sommaire .ere-sigle { font-size: 1.55rem; }
+/* Sommaire du récit sur grand écran : titre et frise fixés à gauche, ères et chapitres à droite */
+@media (min-width: 64rem) {
+  .sommaire-recit {
+    display: grid; grid-template-columns: minmax(18rem, 26rem) minmax(0, 48rem); column-gap: clamp(3rem, 7vw, 8rem);
+    justify-content: center; max-width: none; padding-top: 2.4rem;
+  }
+  .sommaire-recit[hidden] { display: none; }
+  .sommaire-gauche { position: sticky; top: 6.5rem; align-self: start; }
+  .sommaire-gauche .frise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sommaire-droite > .arc:first-child { margin-top: .4rem; }
+}
+.sommaire-recit h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.arc-tete h2 { font-size: 1.5rem; }
+.arc-liste a { grid-template-columns: 2.6rem minmax(0, 1fr) auto; padding: .75rem 0; border-color: var(--filet-2); }
+.arc-liste .ch-num { font: 500 .78rem var(--sans); letter-spacing: .16em; color: var(--encre-3); text-align: left; font-variant-numeric: tabular-nums; }
+.arc-liste .ch-titre { font: 600 1.2rem/1.25 var(--titre); }
+.arc-liste a:hover .ch-titre { text-decoration: none; color: var(--rubrique); }
+.sommaire-liens a { font: 700 .82rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rubrique); text-decoration: none; }
+.sommaire-liens a:hover { color: var(--encre); }
+.fiche-sous { font-size: .85rem; color: var(--encre-2); }
+.porte-oeuvres { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.2rem; margin: 1.4rem 0 0; padding: 0; border: 0; }
+.porte-n { font: 500 .78rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre-3); }
+.porte-oeuvres .porte-n { margin-left: 0; }
+
+/* Accueil : reprise et vignette de l'atlas */
+.accueil-reprise { max-width: none; }
+.reprendre { border-radius: 0; padding-left: 0; }
+.reprendre > .ico { color: var(--or); }
+.reprendre-lib { font: 700 1.05rem var(--titre); letter-spacing: .04em; text-transform: uppercase; color: var(--encre); }
+
+/* ---------- Catalogue : lignes nues, titres en Shantell Sans ---------- */
+.catalogue { max-width: 100rem; container: catalogue / inline-size; }
+.liste li { border: 0; margin: 0; }
+.liste li + li .fiche-lien { border-top: 1px solid var(--filet-2); }
+.liste li:nth-child(even) .fiche-lien { background: none; }
+.fiche-lien { min-height: 2.75rem; padding: .95rem .1rem; border-radius: 0; border: 0; background: none; box-shadow: none; transition: none; }
+.fiche-lien:hover { background: none; border-color: var(--filet-2); box-shadow: none; }
+.fiche-lien:hover .l-titre { color: var(--rubrique); }
+.l-titre { font: 600 1.15rem/1.3 var(--titre); letter-spacing: normal; color: var(--encre); }
+.l-en { font-family: var(--titre); font-style: italic; color: var(--encre-2); }
+.l-meta { font: 600 .82rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-3); }
+.etiquette { border: 0; border-radius: 0; background: none; padding: 0; color: var(--rubrique); font: 700 .82rem var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.compte { font: 500 .8rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); }
+.tri select, .versions select { border: 0; border-bottom: 1px solid var(--filet); border-radius: 0; background: none; color: var(--encre); }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.2rem; margin: 2rem 0 .5rem; }
+.pagination[hidden] { display: none; }
+.pagination .bouton-trait[disabled] { opacity: .45; cursor: default; }
+.page-pos { color: var(--encre-2); font-variant-numeric: tabular-nums; }
+.facette > h3 { font: 700 .82rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--encre); }
+.opt { color: var(--encre-2); }
+.opt input { accent-color: var(--or); }
+.opt .n { color: var(--encre-3); }
+.deplier { width: auto; height: auto; min-width: 1.6rem; min-height: 1.6rem; }
+.puce, .actifs button { border: 1px solid var(--filet); border-radius: 0; background: none; color: var(--encre-2); }
+
+/* ---------- Lecteur : en-tête à gauche, une colonne de lecture ---------- */
+.retour { font: 700 .82rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--encre-2); min-height: 2.75rem; }
+.retour:hover { color: var(--encre); }
+.titre-oeuvre { text-align: left; max-width: 46rem; margin: 2rem auto 0; }
+.ligne-serie { display: inline-block; font: 700 .82rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--rubrique); text-decoration: none; }
+.ligne-serie:hover { color: var(--encre); }
+.titre-oeuvre h1 {
+  margin: .5rem 0 0; font: 700 clamp(2rem, 4.6vw, 3.1rem)/1.04 var(--titre); letter-spacing: .02em; text-transform: uppercase; color: var(--encre); text-wrap: balance;
+}
+.titre-oeuvre .t-en { font: italic 400 1.2rem var(--titre); color: var(--encre-2); margin: .6rem 0 0; }
+.titre-oeuvre .t-auteur { margin: 1rem 0 0; font: 700 .82rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); }
+.titre-oeuvre .t-auteur a { color: var(--encre); border: 0; text-decoration: none; }
+.titre-oeuvre .t-auteur a:hover { color: var(--rubrique); }
+.titre-oeuvre .filet-orne { margin: 1.6rem 0; max-width: 18rem; }
+.t-reperes { justify-content: flex-start; gap: .3rem 1.4rem; }
+.t-reperes .puce { border: 0; padding: 0; min-height: 2.75rem; display: inline-flex; align-items: center; background: none;
+  font: 600 .82rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); text-decoration: none; }
+.t-reperes .puce:hover { color: var(--rubrique); }
+.badge { border: 0; border-radius: 0; background: none; padding: 0 .9rem 0 0; font: 600 .82rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--encre-2); }
+.badge.officiel { background: none; color: var(--rubrique); }
+.barre { border: 0; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); border-radius: 0; background: none; box-shadow: none; }
+.versions button { border-radius: 0; font: 600 .9rem var(--titre); }
+.versions button[aria-pressed="true"] { background: none; color: var(--encre); border-color: transparent transparent var(--or); }
+.colonne { border-radius: 0; background: none; }
+.texte { font-family: var(--e-police); font-size: calc(var(--taille-texte) * var(--e-echelle, 1)); line-height: 1.8; color: var(--encre); }
+.texte .lettrine, .texte .lettrine * { font-family: var(--titre); color: var(--or); }
+.taille .bouton-ico, .chat-envoyer, .livre-barre button { width: auto; height: auto; min-width: 2.75rem; min-height: 2.75rem; }
+/* livre ouvert : sans cuir ni ombre, deux pages sur le fond */
+.livre-cadre { background: none; box-shadow: none; border-radius: 0; padding: 0; }
+.livre-fond .pg.g, .livre-fond .pg.d, .livre.simple .livre-fond .pg.d { background: var(--fond); border-radius: 0; box-shadow: none; }
+.livre-fond .dos { background: var(--filet); box-shadow: none; }
+.livre-bord.g, .livre-bord.d { background: none; }
+.livre-feuille .face { background: var(--fond); box-shadow: 0 0 0 1px var(--filet); }
+.livre-barre button { border-radius: 0; border-color: var(--filet); background: none; }
+
+/* ---------- Séries : deux colonnes décalées ---------- */
+.page-series, .page-chat { max-width: 84rem; }
+.page-series h1, .page-chat h1 {
+  font: 700 clamp(2.4rem, 6vw, 4rem)/1 var(--titre); text-align: left; color: var(--encre); margin: 1.4rem 0 .5rem; letter-spacing: .01em;
+}
+.page-series .sous { text-align: left; font: 500 .8rem var(--sans); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); }
+.page-series .champ-auteur {
+  margin: 1.4rem 0 2.4rem; max-width: 26rem; border: 0; border-bottom: 1px solid var(--encre-3); border-radius: 0; background: none;
+  padding: .5rem 0; font: italic 400 1.1rem var(--titre); color: var(--encre);
+}
+.page-series .champ-auteur:focus { outline: 0; border-color: var(--or); }
+.series-liste { columns: 2 22rem; column-gap: 5rem; }
+.series-liste > li:first-child { margin-top: 0; }
+@media (min-width: 52rem) { .series-liste { padding-top: 0; } .series-liste::after { content: ""; display: block; height: 3rem; } }
+.series-liste li { border: 0; padding: .2rem 0; }
+.series-liste a { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: .8rem 0; }
+/* le nombre de volumes en grand chiffre, à gauche du titre */
+.series-liste .n { order: -1; display: grid; justify-items: start; font: 700 .82rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre-3); white-space: nowrap; }
+.series-liste .n-chiffre { font: 500 1.9rem/1 var(--titre); letter-spacing: 0; color: var(--encre-2); font-variant-numeric: lining-nums; }
+.series-liste a:hover .n-chiffre, .series-liste a:hover .s-titre { color: var(--rubrique); }
+.s-titre { font: 600 1.15rem/1.3 var(--titre); color: var(--encre); }
+.series-liste .l-meta { font: 700 .82rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-3); margin-top: .35rem; }
+
+/* ---------- Archiviste : un champ souligné, des questions en texte ---------- */
+.page-chat { max-width: 46rem; }
+.chat-intro { color: var(--encre-2); font-size: 1.02rem; }
+.chat-alerte { background: none; border-left: 1px solid var(--or); border-radius: 0; color: var(--encre-2); padding: .3rem 0 .3rem 1.2rem; }
+.chat-form { background: var(--fond); border: 0; border-bottom: 1px solid var(--encre-3); border-radius: 0; box-shadow: none; padding: .3rem 0; }
+.chat-form:focus-within { border-color: var(--or); box-shadow: none; }
+.chat-form textarea { font: 400 1.15rem var(--titre); color: var(--encre); background: none; }
+.chat-envoyer { border-radius: 0; background: none; color: var(--or); border: 1px solid var(--or); }
+.chat-exemples { gap: .2rem 1.4rem; }
+.chat-exemples .puce { border: 0; padding: .2rem 0; min-height: 2.75rem; font: italic 400 1rem var(--titre); color: var(--encre-2); background: none; }
+.chat-exemples .puce:hover { color: var(--encre); }
+.msg { border-radius: 0; }
+.msg.lui { background: none; border: 0; border-left: 1px solid var(--filet); box-shadow: none; }
+
+/* ---------- Encyclopédie ---------- */
+.recit h1, .sommaire h1 { font-family: var(--titre); font-weight: 700; letter-spacing: .02em; color: var(--encre); text-transform: uppercase; line-height: 1.05; }
+.recit h2, .sommaire h2 { font-family: var(--titre); font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.arc-tete h2 { color: var(--encre); }
+.ch-ere { color: var(--rubrique); font: 700 .82rem var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.recit[data-ere] .ch-tete { border-left: 0; padding-left: 0; }
+.bloc { border-top: 0; background: none; }
+.e-lien { text-decoration-color: var(--bronze); text-underline-offset: .2em; }
+.e-lien:hover { color: var(--rubrique); text-decoration-color: var(--or); }
+.citation { border-left: 1px solid var(--or); background: none; padding: .2em 0 .2em 1.3em; border-radius: 0; }
+.citation blockquote { font-family: var(--citation); font-style: italic; font-size: 1.06em; }
+.badge-cert { border-width: 0; background: none; padding: 0; font: 700 .82rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.badge-cert .ico { color: currentColor; }
+.cert-canon { --c: var(--c-canon); }
+.cert-peuple { --c: var(--c-peuple); }
+.cert-deduction { --c: var(--c-deduction); }
+.cert-horsjeu { --c: var(--c-horsjeu); }
+.cert-theorie { --c: var(--c-theorie); }
+.suite { background: none; border-radius: 0; border-top: 1px solid var(--filet); padding-left: 0; }
+.suite-lib { color: var(--rubrique); font: 700 .82rem var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.suite-titre { font: 700 1.5rem/1.15 var(--titre); text-transform: uppercase; letter-spacing: .02em; }
+.suite .ico { color: var(--or); }
+.piste { border: 0; border-left: 1px solid var(--filet); border-radius: 0; background: none; }
+.arc-liste a { min-height: 2.75rem; }
+.etat-lu .ico { color: var(--c-canon); }
+.etat-encours .ico { color: var(--or); }
+.bouton-trait { border: 1px solid var(--filet); border-radius: 0; min-height: 2.75rem; background: none; color: var(--encre-2); }
+.bouton-trait:hover { border-color: var(--or); color: var(--encre); }
+.bouton-trait[aria-pressed="true"] { border-color: var(--or); box-shadow: none; color: var(--encre); }
+/* bouton principal de Riot : filet or, fond sombre, capitales */
+.bouton-fort, .bouton-plein {
+  background: var(--actif-fond); color: var(--actif-texte); border: 2px solid var(--or); border-radius: 0; min-height: 2.75rem;
+  font: 700 .85rem var(--titre); letter-spacing: .06em; text-transform: uppercase; box-shadow: none;
+}
+.e-type { color: var(--rubrique); font: 700 .82rem var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.e-nom { font-family: var(--titre); color: var(--encre); text-transform: uppercase; letter-spacing: .02em; }
+.e-rub { font: 700 .82rem var(--sans); color: var(--encre); text-transform: uppercase; letter-spacing: .14em; }
+
+/* Tiroir : à plat, filet sombre */
+.tiroir {
+  width: min(100vw, clamp(340px, 34vw, 520px)); max-height: 100dvh; border: 0; border-left: 1px solid var(--filet); border-radius: 0;
+  background: var(--fond); box-shadow: none;
+}
+.tiroir-tete { border-bottom: 1px solid var(--filet); background: var(--fond); }
+.tiroir-corps { scroll-padding-top: 1rem; }
+@media (max-width: 640px) { .tiroir { width: 100%; max-height: 62dvh; border-left: 0; border-top: 1px solid var(--filet); border-radius: 0; } }
+
+/* Panneau de confort : bulle de Riot (#1E2328) */
+.confort { background: var(--papier-2); border: 1px solid var(--filet); border-radius: 0; box-shadow: none; }
+.confort-titre { font-family: var(--titre); color: var(--encre); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Recherche encyclopédie */
+.encyclo-trouve { background: none; border-radius: 0; border-left: 1px solid var(--or); padding-left: 1.2rem; }
+.trouve-titre { font: 700 .82rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--rubrique); }
+.encyclo-trouve a { border: 0; border-radius: 0; min-height: 2.5rem; align-items: center; background: none; padding-left: 0; }
+.suggestions { border-radius: 0; box-shadow: none; }
+
+/* ---------- Mode concentration : seulement le texte ---------- */
+:root.concentration .cockpit, :root.concentration .vignette, :root.concentration .accueil-hero { display: none; }
+:root.concentration .entete-site { display: none; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 640px) {
+  .entete-site { padding: .4rem .6rem .2rem; column-gap: 0; row-gap: 0; }
+  .marque { flex: 1 1 0; min-width: 0; }
+  .marque-texte { font-size: .85rem; letter-spacing: .06em; }
+  .nav { gap: 0 1rem; }
+  .accueil-hero { min-height: 0; padding-top: 1.4rem; }
+  .accueil-hero::after { width: 70%; opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* mesure de lecture : 65 caractères de la police du texte (Shantell Sans est large) */
+.recit .bloc-texte { max-width: 64ch; } /* 64ch : le « ch » CSS de Shantell dépasse un peu la largeur réelle de 65 zéros */
+
+/* ---------- Tablette et téléphone : en-tête sur deux rangs, frise en grille ---------- */
+.marque-texte { white-space: nowrap; }
+@media (max-width: 72rem) {
+  .entete-site { flex-wrap: wrap; row-gap: 0; }
+  .nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+}
+@media (max-width: 400px) { .marque-texte { font-size: .78rem; letter-spacing: .04em; } }
+/* frise : six ères sur une ligne quand il y a la place, sinon trois par rang, sans décalage en quinconce */
+@container cockpit (max-width: 56rem) {
+  .frise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1rem; padding-top: 0; }
+  .frise::before { content: none; }
+  .ere-onglet, .ere-onglet:nth-child(even) { margin-top: 0; padding-top: 1rem; border-top: 1px solid var(--filet); }
+  .ere-onglet::before, .ere-onglet:nth-child(even)::before { top: -4px; }
+}
+
+/* ---------- Illustrations officielles : grandes, nues, légende discrète avec la source ---------- */
+.illus { margin: 0; }
+.illus img { display: block; width: 100%; object-fit: cover; background: var(--filet); }
+.illus figcaption { margin-top: .45rem; font-size: .78rem; line-height: 1.4; color: var(--encre-3); }
+.illus-src a { color: inherit; }
+.illus-src a:hover { color: var(--encre); }
+/* chapitre : bandeau sur toute la largeur de l'article, au-dessus des deux colonnes */
+.recit > .illus-ch { grid-column: 1 / -1; margin: 0 0 clamp(1.4rem, 3vw, 2.6rem); }
+.illus-ch img { height: clamp(13rem, 40vw, 40rem); }
+.illus-ch figcaption { text-align: right; }
+/* sommaire du récit : une image par ère, en tête de section */
+.arc > .illus-ere { margin: 0 0 1rem; }
+.illus-ere img { height: clamp(7rem, 15vw, 15rem); }
+.illus-ere figcaption { display: none; }
+.arc > .illus-ere img { transition: opacity .2s; opacity: .85; }
+.arc:hover > .illus-ere img { opacity: 1; }
+/* tiroir de l'atlas : image de la région en tête */
+.atlas-extra > .illus-tiroir { margin: 0 0 1.1rem; }
+.illus-tiroir img { aspect-ratio: 16 / 9; height: auto; }
+/* accueil : l'illustration d'accueil remplace la carte en biais */
+.accueil-hero.avec-illus::after { background: var(--illus-accueil) var(--illus-focal, 50% 50%) / cover no-repeat; opacity: .62; }
+:root.concentration .illus { display: none; }
+@media (max-width: 640px) {
+  .recit > .illus-ch { margin-inline: -1rem; }
+  .illus-ch figcaption { padding-inline: 1rem; }
+}
+
+/* ====================================================================== */
+/* Critique tour 1 (Gemini + seconde passe, rapports/critique/tour1/CRITIQUE.md) */
+/* 1, 2 : ce qui colle reste sous l'en-tête (hauteur réelle posée par app.js) */
+.barre { position: sticky; top: var(--h-entete, 4.5rem); z-index: 20; background: var(--fond); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (min-width: 861px) { .filtres { top: calc(var(--h-entete, 4.5rem) + 1rem); max-height: calc(100dvh - var(--h-entete, 4.5rem) - 2rem); } }
+/* 3 : l'onglet Catalogue reste là sur téléphone */
+@media (max-width: 640px) { .nav a[data-nav="catalogue"] { display: inline-flex; } }
+/* 4 : frises sur téléphone, deux ères par rang, noms gardés */
+@media (max-width: 40rem) { .sommaire .frise { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sommaire .ere-sigle { font-size: 1.3rem; } }
+@container cockpit (max-width: 40rem) { .frise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 7 : tourner la page sans quitter le texte (tablette, téléphone) */
+@media (max-width: 64rem) { .livre-barre { position: sticky; bottom: 0; z-index: 4; background: var(--fond); padding-block: .4rem; margin-top: 0; border-top: 1px solid var(--filet); } }
+/* 8 : grand écran, composition ancrée à gauche (même gouttière que l'en-tête), plus d'îlot centré */
+@media (min-width: 64rem) {
+  .sommaire-recit { justify-content: start; padding-inline: clamp(1rem, 3.5vw, 3rem); grid-template-columns: minmax(20rem, 32rem) minmax(0, 56rem); max-width: none; margin: 0; }
+  .lecteur { max-width: none; padding-inline: clamp(1rem, 3.5vw, 3rem); }
+  .titre-oeuvre { margin: 2rem 0 0; }
+}
+@media (min-width: 72rem) {
+  .recit[data-chapitre] { justify-content: start; padding-inline: clamp(1rem, 3.5vw, 3rem); grid-template-columns: minmax(20rem, 32rem) minmax(0, 64ch); }
+}
+/* 9 : séries, colonne gauche collante, liste en grille ligne par ligne */
+@media (min-width: 64rem) {
+  .page-series { display: grid; grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr); column-gap: clamp(3rem, 6vw, 7rem); max-width: none; margin: 0; padding-inline: clamp(1rem, 3.5vw, 3rem); align-items: start; }
+  .series-gauche { position: sticky; top: calc(var(--h-entete, 4.5rem) + 2rem); }
+  .page-series h1, .page-series .sous { text-align: left; }
+  .page-series .champ-auteur { margin-inline: 0; }
+}
+.series-liste { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); column-gap: clamp(2rem, 4vw, 4rem); }
+@media (max-width: 640px) { .series-liste a { grid-template-columns: 3.8rem minmax(0, 1fr); gap: .75rem; } }
+/* 11 : cibles tactiles de 44 px */
+.deplier { min-width: 2.75rem; min-height: 2.75rem; }
+.opt label, .tri select, .versions button, .fil a, .sources summary, .ch-prec a, .navserie a, .marge .lien-ext, .encyclo-trouve a, .confort-ligne .bouton-trait { min-height: 2.75rem; }
+.fil a, .navserie a { display: inline-flex; align-items: center; }
+/* 16 : lecteur sur téléphone, ligne plus longue, pas de césures en série */
+@media (max-width: 640px) { .lecteur { padding-inline: .75rem; } .livre-flux .texte { hyphens: manual; -webkit-hyphens: manual; } }
+/* 17 : sujets du lecteur sans boîtes */
+.marge .puce { border: 0; padding-inline: 0; min-height: 2.75rem; display: inline-flex; align-items: center; background: none; }
+.marge .puces { gap: 0 1.4rem; }
+/* 18 : récit sur téléphone, bord droit plus régulier, noms propres jamais coupés */
+@media (max-width: 640px) { .recit { padding-inline: 1rem; } .recit .bloc-texte { hyphens: auto; -webkit-hyphens: auto; } .recit .e-lien { hyphens: manual; -webkit-hyphens: manual; } }
+/* 19 : sommaire sur téléphone, l'état passe sous le titre */
+@media (max-width: 640px) { .arc-liste a { grid-template-columns: 2rem minmax(0, 1fr); } .arc-liste .etat { grid-column: 2; justify-self: start; margin-top: .25rem; } }
+/* 20 : onglets des fiches sur une ligne défilante */
+@media (max-width: 640px) { .types { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } }
+/* 21 : bouton Concentration sans boîte */
+.outils-lecture .bouton-trait { border: 0; background: none; padding-inline: 0; min-height: 2.75rem; }
+@media (max-width: 72rem) { .outils-lecture { justify-content: flex-start; } }
+/* 25 : repère « 2 / 4 » gardé sur téléphone */
+@media (max-width: 640px) { .navserie .milieu { display: block; grid-column: 1 / -1; order: -1; } }
+/* 15 : bouton de fermeture du tiroir au doigt */
+.tiroir-fermer, .tiroir .bouton-ico { min-width: 2.75rem; min-height: 2.75rem; }
+/* Critique tour 2 : fiches et index des fiches sur grand écran, colonne gauche collante et contenu à droite */
+@media (min-width: 64rem) {
+  .sommaire-fiches { display: grid; grid-template-columns: minmax(20rem, 32rem) minmax(0, 1fr); column-gap: clamp(3rem, 7vw, 8rem); max-width: none; margin: 0; padding-inline: clamp(1rem, 3.5vw, 3rem); align-items: start; }
+  .sommaire-fiches[hidden] { display: none; }
+  .sommaire-fiches .sommaire-gauche { position: sticky; top: calc(var(--h-entete, 4.5rem) + 2rem); }
+  .sommaire-fiches .fiches-liste { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+}
+@media (min-width: 72rem) {
+  .entite-page { display: grid; grid-template-columns: minmax(20rem, 32rem) minmax(0, 64ch); column-gap: clamp(3rem, 7vw, 8rem); max-width: none; margin: 0; padding-inline: clamp(1rem, 3.5vw, 3rem); align-items: start; }
+  .entite-page[hidden] { display: none; }
+  .entite-page .e-cote { position: sticky; top: calc(var(--h-entete, 4.5rem) + 2rem); }
+  .entite-page .e-nom { font-size: clamp(2.1rem, 3.4vw, 3.2rem); line-height: 1.05; }
+}
+.entite-page .e-resume { font-size: 1.12rem; }
+/* séries sur téléphone : la colonne du nombre garde la place de « VOLUMES » */
+@media (max-width: 640px) { .series-liste a { grid-template-columns: 5rem minmax(0, 1fr); } }
+/* tiroir toujours opaque (sur téléphone, la liste dessous transparaissait) */
+.tiroir { background: var(--fond); }
+/* accueil sur tablette et téléphone : l'illustration au-dessus du titre, jamais derrière le texte */
+@media (max-width: 64rem) {
+  .accueil-hero.avec-illus { padding-top: calc(min(46vw, 22rem) + 1.2rem); }
+  .accueil-hero.avec-illus::after { left: 0; right: 0; width: auto; bottom: auto; height: min(46vw, 22rem); clip-path: none; opacity: 1; }
+}

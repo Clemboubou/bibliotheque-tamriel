@@ -1,0 +1,12 @@
+BT.fragment("yn",{"ynaleigh":"5j!5j",
+"ynaliegh":"5j",
+"yneslea":"nm.1.7s1!nn",
+"yngling":"a6.262.1i6.6c.4hv!3ye.6c.4hv",
+"yngmaer":"189.1.cs!18a",
+"yngnavar":"3hm!3hm",
+"yngol":"yq.1.2.3.6l1.29e!yq.1.6l6.29e",
+"yngold":"7ra.1gw",
+"yngrel":"80n!80n",
+"yngvild":"2ut.3",
+"ynir":"228.7b0!9d8",
+"ynohp":"9oy.3!9oy.3"});

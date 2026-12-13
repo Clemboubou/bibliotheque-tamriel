@@ -1,0 +1,10 @@
+BT.fragment("ox",{"ox":"i7.xx.a6.5j.1o.4d.dt.ca.rp.sh.iy.sd.2ej.ig.uc.1.1!1qa.77.ug.5a0.ig",
+"oxcart":"8b5",
+"oxen":"i7.183.77.76.246.1el.2dn.w!1qa.77",
+"oxide":"5g2",
+"oxidized":"8pw",
+"oxidizing":"6ek.8",
+"oxv":"7xr",
+"oxyde":"5g2",
+"oxydee":"8pw",
+"oxydent":"6ek"});

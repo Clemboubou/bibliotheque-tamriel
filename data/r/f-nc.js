@@ -1,0 +1,13 @@
+BT.fragment("nc",{"nchaines":"9dy",
+"nchardahrk":"8g6",
+"nchaund":"35c",
+"nchmarthurnidamz":"5h",
+"nchow":"41e.3m.492",
+"nchuand":"2zw.5g.e8.gx!35c.e8.gx",
+"nchuanthumz":"92k.1!92k",
+"nchuleft":"110.wb!110",
+"nchuleftingth":"13o.1p9.5n9",
+"nchunak":"227!227",
+"nchylbar":"5k!5k",
+"ncmn":"7qg",
+"ncuao":"7xr"});

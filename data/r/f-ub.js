@@ -1,0 +1,12 @@
+BT.fragment("ub",{"uba":"9g9.1!9g9",
+"ubarion":"47z",
+"ubaryon":"47z",
+"uber":"7j",
+"uberhaupt":"7j",
+"uberlegte":"7j",
+"ubeshka":"9g9.1",
+"ubiety":"1gw",
+"ubiquitous":"1bh.6p.d7.el.1rj.1lv.1k.m6.a.t2.kr.5n.4.42.1d7.7g!7us",
+"ubiquity":"7uy",
+"ublivey":"3nt",
+"ubula":"3ec!3ec"});

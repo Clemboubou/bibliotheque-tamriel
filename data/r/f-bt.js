@@ -1,0 +1,11 @@
+BT.fragment("bt",{"bt":"3m",
+"bthalag":"5k!5k",
+"bthalft":"78",
+"bthanual":"v1.24d.3.47.4di.1a8!8re",
+"bthar":"2zb.k9!3jk",
+"bthardamz":"1ve.13x!1ve",
+"bthuand":"455",
+"bthun":"5i",
+"bthunzel":"4y3.2.b.c.w.7.1.1.1.1.5",
+"bthzark":"1l0.5or.2az.1.1!9kr",
+"bthzarki":"9kq.1.1"});

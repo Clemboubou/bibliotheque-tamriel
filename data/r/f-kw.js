@@ -1,0 +1,11 @@
+BT.fragment("kw",{"kw":"7i!7i",
+"kwaama":"14f",
+"kwama":"i7.1w.d3.a.30.3z.4.a.5g.1.1.9s.hv.4l.74.2w.l.8e.i.3h.3g.5v.16.4c.c2.48.6q.w.2.2i.64.3w.1.4y.54.hq.5u.2d.h.f.75.1o.23.2d.1.1.8c.d.6a.2.4.4.mt.7.mz.2c.2v.1.a.21.4d.10.cp.87.4s.49.2x.2a.1.1.d.1a.br.40.1o.4w.11.bz!i7.1w.kg.a.5g.2.w8.al.cd.3g.nf.ay.1dg.bs.2d.1.1.f5.1a3.57.b.6e.10.kw.4s.b5.br.nk",
+"kwamas":"i7.i9.9t.1.1.9s.mg.74.fu.3g.71.4c.c2.48.6q.w.2k.a0.1.zz.bs.2d.1.1.f1.4.1a3.57.1.a.21.4d.10.cp.87.91.2x.2b.e.1a.hf.5x.bz!1ab.1mm.bd.c2.206.2d.1pa.5i.6e.lw.fx.zb",
+"kwarizm":"2jq",
+"kwassfu":"7xr",
+"kwdwrvmlkcf":"7xr",
+"kweh":"1mx.10j",
+"kwela":"52a",
+"kwendi":"3o5",
+"kwyrothil":"9oo"});

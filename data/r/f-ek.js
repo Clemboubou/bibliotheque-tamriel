@@ -1,0 +1,10 @@
+BT.fragment("ek",{"ek":"7xr",
+"eke":"ff.1ug.685",
+"eked":"8c8",
+"eking":"29i",
+"ekry":"7qg",
+"eks":"9dn!9dn",
+"ektar":"5i",
+"ektars":"5i",
+"ekvynne":"468",
+"ekzemple":"ig.6n3!75j"});

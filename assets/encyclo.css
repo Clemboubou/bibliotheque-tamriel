@@ -1,0 +1,243 @@
+/* Bibliothèque de Tamriel — encyclopédie (récit, fiches, tiroir, confort de lecture).
+   Règles tenues partout ici :
+   - colonne de 65 caractères au plus, texte aligné à gauche, une idée par bloc ;
+   - aucun blanc pur, contraste du texte d'au moins 4,5:1 (clair et sombre) ;
+   - aucune hauteur fixe ni overflow: hidden sur boutons, badges et cartes (WCAG 1.4.12) ;
+   - tout élément en flex ou grid qui peut porter [hidden] a sa règle [hidden] explicite. */
+
+:root {
+  --e-echelle: 1;
+  --e-police: var(--serif);
+  --e-taille: calc(1.12rem * var(--e-echelle));
+  --e-interligne: 1.7;
+  --e-lettres: normal;
+  --e-mots: normal;
+  --e-para: 1em;
+  /* certitudes : bordure et icône ; le texte reste à la couleur d'encre */
+  --c-canon: #2e6b3a; --c-peuple: #85520f; --c-deduction: #2c5288; --c-horsjeu: #6d3f80; --c-theorie: #9b3324;
+  --c-fond: color-mix(in srgb, var(--papier) 88%, var(--encre) 12%);
+}
+:root[data-police="sans"] { --e-police: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+:root[data-police="lisible"] { --e-police: "Atkinson Hyperlegible", Verdana, Tahoma, "DejaVu Sans", sans-serif; }
+:root[data-police="serif"] { --e-police: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+/* Espacement « Aéré » : interligne double, lettres et mots un peu écartés. Le test WCAG 1.4.12 force les valeurs maximales. */
+:root[data-espace="aere"] { --e-interligne: 2; --e-lettres: .03em; --e-mots: .1em; --e-para: 1.8em; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --c-canon: #8fd19e; --c-peuple: #f0b35a; --c-deduction: #9cbcf0; --c-horsjeu: #d3a6e6; --c-theorie: #f0a08f; }
+}
+:root[data-theme="dark"] { --c-canon: #8fd19e; --c-peuple: #f0b35a; --c-deduction: #9cbcf0; --c-horsjeu: #d3a6e6; --c-theorie: #f0a08f; }
+
+/* ---------- Colonne de lecture ---------- */
+.recit, .sommaire {
+  max-width: 65ch; margin: 0 auto; padding: 1.2rem clamp(1rem, 4vw, 2rem) 4rem;
+  text-align: left; font-family: var(--e-police); font-size: var(--e-taille);
+  line-height: var(--e-interligne); letter-spacing: var(--e-lettres); word-spacing: var(--e-mots);
+}
+.recit p, .sommaire p { margin: 0 0 var(--e-para); }
+.recit h1, .sommaire h1 { font-size: 1.9em; line-height: 1.2; margin: .3em 0 .4em; letter-spacing: normal; }
+.recit h2, .sommaire h2 { font-size: 1.25em; line-height: 1.3; margin: 0; }
+.fil { display: flex; flex-wrap: wrap; gap: .4em; align-items: center; font-size: .85em; color: var(--encre-2); margin-bottom: .6em; }
+.fil a { color: var(--encre-2); }
+.fil[hidden] { display: none; }
+
+.outils-lecture { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.outils-lecture[hidden] { display: none; }
+.bouton-trait, .bouton-fort {
+  display: inline-flex; align-items: center; gap: .45em; min-height: 2.6rem; padding: .45em .9em;
+  border-radius: var(--rayon); font: inherit; font-size: .95rem; line-height: 1.3; cursor: pointer; text-decoration: none;
+}
+.bouton-trait { border: 1px solid var(--filet); background: var(--papier); color: var(--encre); }
+.bouton-trait:hover { border-color: var(--encre-3); }
+.bouton-trait[aria-pressed="true"] { border-color: var(--rubrique); box-shadow: inset 0 0 0 1px var(--rubrique); font-weight: 600; }
+.bouton-fort { border: 1px solid var(--rubrique); background: var(--rubrique); color: var(--papier); }
+.bouton-fort[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--papier); }
+.bouton-trait[hidden], .bouton-fort[hidden] { display: none; }
+.lien-discret { background: none; border: 0; padding: .4em 0; color: var(--encre-2); text-decoration: underline; cursor: pointer; font: inherit; font-size: .9rem; }
+
+/* ---------- En-tête de chapitre ---------- */
+.ch-tete { margin: .6em 0 1.6em; }
+.ch-ere { color: var(--rubrique); font-size: .85em; font-weight: 600; letter-spacing: .02em; margin: 0; }
+.chapeau { font-size: 1.08em; color: var(--encre-2); }
+
+/* ---------- Blocs ---------- */
+.bloc { padding: 1.2em 0 1.4em; border-top: 1px solid var(--filet); scroll-margin-top: 1.5rem; }
+.bloc-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .8em; margin-bottom: .7em; }
+.bloc-tete[hidden] { display: none; }
+.bloc-texte p:last-child { margin-bottom: 0; }
+.bloc-ref { display: flex; gap: .5em; align-items: flex-start; font-size: .9em; color: var(--encre-2); }
+.repere { outline: 3px solid var(--rubrique); outline-offset: 4px; border-radius: 2px; }
+@media (prefers-reduced-motion: no-preference) { .repere { transition: outline-color .6s; } html:focus-within { scroll-behavior: smooth; } }
+
+/* Liens vers les fiches : soulignés, toujours reconnaissables */
+.e-lien { color: inherit; text-decoration: underline; text-decoration-color: var(--rubrique); text-decoration-thickness: .1em; text-underline-offset: .18em; }
+.e-lien:hover { color: var(--rubrique); }
+
+/* ---------- Badges de certitude : icône + texte + bordure (jamais la couleur seule) ---------- */
+.badge-cert {
+  display: inline-flex; align-items: center; gap: .35em; padding: .15em .6em; border-radius: 1em;
+  border: 2px solid var(--c); color: var(--encre); background: var(--papier);
+  font-family: var(--sans, system-ui); font-size: .78rem; font-weight: 600; line-height: 1.35; letter-spacing: normal; word-spacing: normal;
+}
+.badge-cert .ico { color: var(--c); }
+.badge-cert[hidden] { display: none; }
+.cert-canon { --c: var(--c-canon); border-style: solid; }
+.cert-peuple { --c: var(--c-peuple); border-style: dashed; }
+.cert-deduction { --c: var(--c-deduction); border-style: dotted; }
+.cert-horsjeu { --c: var(--c-horsjeu); border-style: double; border-width: 3px; }
+.cert-theorie { --c: var(--c-theorie); border-style: dashed; border-width: 2px; background: var(--c-fond); }
+
+/* ---------- Citations et sources ---------- */
+.citation { margin: 1em 0 .4em; padding: .2em 0 .2em 1em; border-left: 3px solid var(--or); }
+.citation blockquote { margin: 0; font-style: italic; }
+.citation blockquote p { margin: 0 0 .3em; }
+.citation .cit-note { font-style: normal; font-size: .82em; color: var(--encre-2); }
+.citation figcaption { font-size: .85em; }
+.citation figcaption a, .sources a { display: inline-flex; align-items: baseline; gap: .35em; color: var(--encre-2); }
+.citation figcaption .ico, .sources a .ico { align-self: center; }
+.sources { margin-top: .8em; font-size: .88em; color: var(--encre-2); }
+.sources summary { display: inline-flex; align-items: center; gap: .4em; cursor: pointer; padding: .3em 0; }
+.sources ul { margin: .4em 0 0; padding-left: 1.2em; }
+.sources li { margin-bottom: .5em; }
+.src-extrait { display: block; font-style: italic; overflow-wrap: anywhere; }
+.version { margin-top: .9em; padding: .6em .9em; border: 1px dashed var(--c-peuple); border-radius: var(--rayon); }
+.version summary { display: inline-flex; align-items: center; gap: .4em; cursor: pointer; font-weight: 600; }
+
+/* ---------- Fin de chapitre : « Suite » toujours au même endroit, puis 3 pistes au plus ---------- */
+.ch-fin { margin-top: 2em; padding-top: 1.4em; border-top: 2px solid var(--filet); display: grid; gap: 1em; }
+.ch-fin[hidden] { display: none; }
+.suite {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1em 1em; padding: .9em 1.1em;
+  border-radius: var(--rayon); border: 2px solid var(--rubrique); background: var(--papier); color: var(--encre); text-decoration: none;
+}
+.suite:hover { background: var(--rubrique-doux); }
+.suite-lib { grid-column: 1; font-size: .8em; font-weight: 700; color: var(--rubrique); text-transform: uppercase; letter-spacing: .08em; }
+.suite-titre { grid-column: 1; font-size: 1.1em; font-weight: 600; }
+.suite .ico { grid-column: 2; grid-row: 1 / span 2; width: 1.5em; height: 1.5em; color: var(--rubrique); }
+.pistes { display: flex; flex-wrap: wrap; gap: .6em; }
+.pistes[hidden] { display: none; }
+.piste {
+  display: flex; flex-direction: column; gap: .1em; flex: 1 1 11rem; padding: .6em .8em;
+  border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--papier); color: var(--encre); text-decoration: none;
+}
+.piste:hover { border-color: var(--encre-3); }
+.piste-type { font-size: .75em; font-weight: 700; color: var(--encre-2); text-transform: uppercase; letter-spacing: .06em; }
+.piste-txt { font-size: .95em; }
+.ch-prec { font-size: .9em; margin: 0; }
+.ch-prec a { display: inline-flex; gap: .4em; align-items: center; color: var(--encre-2); }
+
+/* ---------- Sommaire et progression ---------- */
+.sommaire-intro { color: var(--encre-2); }
+.sommaire-liens a { display: inline-flex; gap: .45em; align-items: center; }
+.reprendre {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9em; margin: 1.2em 0 1.6em; padding: .9em 1.1em;
+  border-radius: var(--rayon); border: 2px solid var(--rubrique); background: var(--papier); color: var(--encre); text-decoration: none;
+}
+.reprendre:hover { background: var(--rubrique-doux); }
+.reprendre > .ico { width: 1.4em; height: 1.4em; color: var(--rubrique); }
+.reprendre-lib { display: block; font-weight: 700; }
+.reprendre-ou { display: block; color: var(--encre-2); font-size: .92em; }
+.accueil-reprise { max-width: 46rem; margin: 1rem auto 0; font-size: 1.02rem; }
+.accueil-reprise[hidden] { display: none; }
+.accueil-reprise .reprendre { margin: 0; }
+.arc { margin: 2.2em 0 0; }
+.arc-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5em 1em; padding-bottom: .4em; border-bottom: 1px solid var(--filet); }
+.arc-tete h2 { display: inline-flex; gap: .45em; align-items: center; }
+.arc-liste { list-style: none; margin: .4em 0 0; padding: 0; }
+.arc-liste a { display: grid; grid-template-columns: 2.2em 1fr auto; gap: .8em; align-items: center; padding: .6em .2em; color: var(--encre); text-decoration: none; border-bottom: 1px solid var(--filet-2); }
+.arc-liste a:hover .ch-titre { text-decoration: underline; }
+.ch-num { color: var(--encre-2); font-variant-numeric: tabular-nums; text-align: right; }
+.ch-titre { display: block; font-weight: 600; }
+.ch-date { display: block; font-size: .85em; color: var(--encre-2); }
+.etat { display: inline-flex; align-items: center; gap: .35em; font-family: var(--sans, system-ui); font-size: .8rem; color: var(--encre-2); white-space: nowrap; letter-spacing: normal; word-spacing: normal; }
+.etat[hidden] { display: none; }
+.etat-encours { color: var(--encre); font-weight: 600; }
+.etat-encours .ico { color: var(--rubrique); }
+.etat-lu .ico { color: var(--c-canon); }
+.legende ul { list-style: none; padding: 0; margin: .6em 0 0; display: grid; gap: .7em; }
+.legende li { display: grid; grid-template-columns: minmax(9rem, auto) 1fr; gap: .8em; align-items: start; font-size: .92em; }
+.legende, .progression { margin-top: 2.6em; padding-top: 1.2em; border-top: 1px solid var(--filet); }
+.prog-actions { display: flex; flex-wrap: wrap; gap: .6em; }
+.prog-actions[hidden] { display: none; }
+.prog-message { margin-top: .6em; color: var(--encre-2); }
+.prog-message:empty { display: none; }
+.fiches-liste { list-style: none; padding: 0; margin: .5em 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .3em 1.2em; }
+.fiches-liste li { padding: .3em 0; }
+.fiche-sous { display: block; font-size: .85em; color: var(--encre-2); }
+
+/* ---------- Fiche (page et tiroir) ---------- */
+.e-type { display: inline-flex; align-items: center; gap: .4em; color: var(--encre-2); font-size: .85em; font-weight: 600; margin: .4em 0 0; }
+.e-nom { margin: .1em 0 .1em; }
+.e-sous { color: var(--encre-2); font-style: italic; margin-bottom: .6em; }
+.e-alias { font-size: .88em; color: var(--encre-2); }
+.e-resume p { font-size: 1.05em; }
+.e-rub { font-size: .95em; margin: 1.4em 0 .4em; text-transform: uppercase; letter-spacing: .06em; color: var(--encre-2); }
+.e-liste { margin: 0; padding-left: 1.2em; }
+.e-liste li { margin-bottom: .3em; }
+
+/* ---------- Tiroir latéral ---------- */
+.tiroir {
+  position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(30rem, 100%);
+  display: flex; flex-direction: column; background: var(--papier); color: var(--encre);
+  border-left: 1px solid var(--filet); box-shadow: -18px 0 40px -24px #0008;
+  font-family: var(--e-police); font-size: var(--e-taille); line-height: var(--e-interligne); letter-spacing: var(--e-lettres); word-spacing: var(--e-mots);
+}
+.tiroir[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .tiroir:not([hidden]) { animation: tiroir-entree .18s ease-out; } }
+@keyframes tiroir-entree { from { transform: translateX(1.5rem); opacity: .4; } to { transform: none; opacity: 1; } }
+.tiroir-tete { display: flex; align-items: center; gap: .5rem; padding: .5rem .6rem .5rem 1.2rem; border-bottom: 1px solid var(--filet); }
+.tiroir-fil { flex: 1; display: flex; flex-wrap: wrap; gap: .3em; align-items: center; font-size: .8rem; color: var(--encre-2); font-family: var(--sans, system-ui); letter-spacing: normal; word-spacing: normal; }
+.tiroir-fil [aria-current] { color: var(--encre); font-weight: 600; }
+.fil-bouton { background: none; border: 0; padding: .2em 0; color: var(--encre-2); text-decoration: underline; cursor: pointer; font: inherit; }
+.tiroir-corps { flex: 1; overflow-y: auto; padding: .6rem 1.2rem 2rem; }
+.tiroir-corps:focus { outline: none; }
+.tiroir-corps p { margin: 0 0 var(--e-para); }
+.tiroir-pied { margin-top: 1.4em; }
+@media (max-width: 640px) { .tiroir { top: auto; max-height: 85vh; width: 100%; border-left: 0; border-top: 1px solid var(--filet); border-radius: 14px 14px 0 0; } }
+
+/* ---------- Panneau « Confort de lecture » ---------- */
+.confort-zone { position: relative; }
+.confort {
+  position: absolute; z-index: 50; right: 0; top: calc(100% + .4rem); width: min(21rem, 92vw);
+  display: grid; gap: .45rem; padding: .9rem 1rem 1rem; background: var(--papier); color: var(--encre);
+  border: 1px solid var(--filet); border-radius: var(--rayon); box-shadow: var(--ombre); font-family: var(--sans, system-ui);
+}
+.confort[hidden] { display: none; }
+.confort-tete { display: flex; align-items: center; justify-content: space-between; }
+.confort-titre { margin: 0; font-weight: 700; }
+.confort-lib { margin: .3rem 0 0; font-size: .82rem; color: var(--encre-2); font-weight: 600; }
+.confort-ligne { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.confort-ligne[hidden] { display: none; }
+.confort-ligne .bouton-trait { min-height: 2.4rem; padding: .3em .7em; }
+.confort-valeur { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.confort-conc { justify-content: center; margin-top: .5rem; }
+
+/* ---------- Recherche : fiches et chapitres d'abord ---------- */
+.encyclo-trouve { margin-top: .8rem; padding: .7rem .9rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--papier); }
+.encyclo-trouve[hidden] { display: none; }
+.trouve-titre { display: flex; align-items: center; gap: .4em; margin: 0 0 .4rem; font-size: .85rem; font-weight: 700; color: var(--encre-2); }
+.encyclo-trouve ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.encyclo-trouve a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1em .5em; padding: .35em .7em; border: 1px solid var(--filet); border-radius: 1.2em; color: var(--encre); text-decoration: none; }
+.encyclo-trouve a:hover { border-color: var(--rubrique); }
+.trouve-nom { font-weight: 600; }
+.trouve-type { font-size: .8em; color: var(--encre-2); }
+
+/* ---------- Mode concentration : seulement le texte et la suite ---------- */
+.concentration-sortir { display: none; }
+:root.concentration .entete-site, :root.concentration .pied-site, :root.concentration .fil,
+:root.concentration .outils-lecture, :root.concentration .pistes, :root.concentration .ch-prec { display: none; }
+:root.concentration .concentration-sortir {
+  display: inline-flex; align-items: center; gap: .45em; position: fixed; z-index: 30; right: 1rem; bottom: 1rem;
+  min-height: 2.6rem; padding: .45em .9em; border-radius: 2rem; border: 1px solid var(--filet);
+  background: var(--papier); color: var(--encre); box-shadow: var(--ombre); cursor: pointer; font: inherit; font-size: .9rem;
+}
+:root.concentration .recit { padding-top: 2.5rem; }
+
+@media print {
+  .tiroir, .confort, .concentration-sortir, .outils-lecture, .pistes, .ch-prec, .sources { display: none !important; }
+}
+
+/* ---------- Téléphone : la navigation passe sur sa propre ligne (rien ne déborde) ---------- */
+@media (max-width: 640px) {
+  .entete-site { flex-wrap: wrap; row-gap: .3rem; }
+  .entete-site .nav { order: 3; flex: 1 0 100%; justify-content: flex-start; flex-wrap: wrap; }
+}

@@ -51,28 +51,28 @@
 /* ---------- Jetons : Runeterra (sombre, par défaut) ---------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --fond: #010A13; --papier: #010A13; --papier-2: #0A141E;
-    --encre: #F0E6D2; --encre-2: #A09B8C; --encre-3: #8C877A;
-    --filet: #1E2328; --filet-2: #141A21;
-    --rubrique: #CDBE91; --rubrique-doux: #CDBE9112; --or: #C8AA6E; --or-vif: #C8AA6E; --bronze: #785A28;
-    --marque: #463714; --ombre: none;
+    --fond: #0A1428; --papier: #0A1428; --papier-2: #10203A;
+    --encre: #F7EFDF; --encre-2: #CBC2AF; --encre-3: #A3ADBD;
+    --filet: #22385A; --filet-2: #182A45;
+    --rubrique: #E6CC8C; --rubrique-doux: #E6CC8C14; --or: #D8B86E; --or-vif: #F0D58C; --bronze: #9C7A3C;
+    --marque: #5B4A1E; --ombre: none;
     --actif-fond: #1E2328; --actif-texte: #F0E6D2;
     --vignette: transparent;
-    --c-canon: #9FCDB4; --c-canon-f: transparent; --c-peuple: #D9BE8E; --c-peuple-f: transparent; --c-deduction: #A3BEDB; --c-deduction-f: transparent;
-    --c-horsjeu: #BDA9D8; --c-horsjeu-f: transparent; --c-theorie: #A09B8C; --c-theorie-f: transparent;
+    --c-canon: #7FE0B4; --c-canon-f: transparent; --c-peuple: #D9BE8E; --c-peuple-f: transparent; --c-deduction: #8FC3F5; --c-deduction-f: transparent;
+    --c-horsjeu: #C8A8F0; --c-horsjeu-f: transparent; --c-theorie: #A09B8C; --c-theorie-f: transparent;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --fond: #010A13; --papier: #010A13; --papier-2: #0A141E;
-  --encre: #F0E6D2; --encre-2: #A09B8C; --encre-3: #8C877A;
-  --filet: #1E2328; --filet-2: #141A21;
-  --rubrique: #CDBE91; --rubrique-doux: #CDBE9112; --or: #C8AA6E; --or-vif: #C8AA6E; --bronze: #785A28;
-  --marque: #463714; --ombre: none;
+  --fond: #0A1428; --papier: #0A1428; --papier-2: #10203A;
+  --encre: #F7EFDF; --encre-2: #CBC2AF; --encre-3: #A3ADBD;
+  --filet: #22385A; --filet-2: #182A45;
+  --rubrique: #E6CC8C; --rubrique-doux: #E6CC8C14; --or: #D8B86E; --or-vif: #F0D58C; --bronze: #9C7A3C;
+  --marque: #5B4A1E; --ombre: none;
   --actif-fond: #1E2328; --actif-texte: #F0E6D2;
   --vignette: transparent;
-  --c-canon: #9FCDB4; --c-canon-f: transparent; --c-peuple: #D9BE8E; --c-peuple-f: transparent; --c-deduction: #A3BEDB; --c-deduction-f: transparent;
-  --c-horsjeu: #BDA9D8; --c-horsjeu-f: transparent; --c-theorie: #A09B8C; --c-theorie-f: transparent;
+  --c-canon: #7FE0B4; --c-canon-f: transparent; --c-peuple: #D9BE8E; --c-peuple-f: transparent; --c-deduction: #8FC3F5; --c-deduction-f: transparent;
+  --c-horsjeu: #C8A8F0; --c-horsjeu-f: transparent; --c-theorie: #A09B8C; --c-theorie-f: transparent;
   color-scheme: dark;
 }
 /* le livre ouvert du lecteur garde le fond de la page (pas de cuir ni de papier jauni) */
@@ -611,4 +611,165 @@ h1, h2, h3 { font-family: var(--titre); }
 @media (max-width: 64rem) {
   .accueil-hero.avec-illus { padding-top: calc(min(46vw, 22rem) + 1.2rem); }
   .accueil-hero.avec-illus::after { left: 0; right: 0; width: auto; bottom: auto; height: min(46vw, 22rem); clip-path: none; opacity: 1; }
+}
+
+/* ====================================================================== */
+/* Plus de couleur (demandé le 14/12/2026 : « trop sombre, manque de couleurs ») :
+   fond bleu nuit Riot (#0A1428) au lieu du presque noir, textes plus lumineux,
+   une couleur par ère, liens bleu-vert « hextech ». Toujours aplats, aucun dégradé. */
+:root { --lien: #0A5E56; --lien-vif: #06443E;
+  --ere-aube: #5B3D99; --ere-merethique: #0A5E56; --ere-1e: #8F2F2F; --ere-2e: #2B5A8F; --ere-3e: #6B5420; --ere-4e: #3C6B2A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lien: #5FD8CB; --lien-vif: #9AF0E6;
+  --ere-aube: #B79CF0; --ere-merethique: #5FD8CB; --ere-1e: #F08C8C; --ere-2e: #7FB5F0; --ere-3e: #F0D58C; --ere-4e: #9FD88A; } }
+:root[data-theme="dark"] { --lien: #5FD8CB; --lien-vif: #9AF0E6;
+  --ere-aube: #B79CF0; --ere-merethique: #5FD8CB; --ere-1e: #F08C8C; --ere-2e: #7FB5F0; --ere-3e: #F0D58C; --ere-4e: #9FD88A; }
+/* liens du texte et des fiches : bleu-vert, soulignés */
+.e-lien { color: var(--lien, inherit); text-decoration-color: color-mix(in srgb, var(--lien, currentColor) 55%, transparent); }
+.e-lien:hover { color: var(--lien-vif, var(--rubrique)); text-decoration-color: var(--lien-vif, var(--or)); }
+.fiches-liste a, .porte-fiches-liste a, .e-liste a, .fil a, .sommaire-liens a, .porte-plus a { color: var(--lien, inherit); }
+.fiches-liste a:hover, .porte-fiches-liste a:hover, .e-liste a:hover, .fil a:hover { color: var(--lien-vif, inherit); }
+/* titres de section en or clair */
+.porte-tete h2, .arc-tete h2, .bloc h2, .e-rub, .legende h2, .atlas-index h2 { color: var(--rubrique); }
+/* une couleur par ère : losange, sigle et titres de l'ère */
+.ere-onglet[data-ere="aube"] { --c-ere: var(--ere-aube); } .ere-onglet[data-ere="merethique"] { --c-ere: var(--ere-merethique); }
+.ere-onglet[data-ere="1e"] { --c-ere: var(--ere-1e); } .ere-onglet[data-ere="2e"] { --c-ere: var(--ere-2e); }
+.ere-onglet[data-ere="3e"] { --c-ere: var(--ere-3e); } .ere-onglet[data-ere="4e"] { --c-ere: var(--ere-4e); }
+.ere-onglet .ere-sigle { color: var(--c-ere, var(--encre-3)); opacity: .8; }
+.ere-onglet[aria-pressed="true"] .ere-sigle, .ere-onglet:hover .ere-sigle { color: var(--c-ere, var(--encre)); opacity: 1; }
+.ere-onglet::before { border-color: var(--c-ere, var(--encre-3)); }
+.ere-onglet[aria-pressed="true"]::before { background: var(--c-ere, var(--or)); border-color: var(--c-ere, var(--or)); }
+.recit[data-ere="aube"], .arc:has(#arc-aube) { --c-ere: var(--ere-aube); }
+.recit[data-ere="merethique"], .arc:has(#arc-merethique) { --c-ere: var(--ere-merethique); }
+.recit[data-ere="1e"], .arc:has(#arc-1e) { --c-ere: var(--ere-1e); }
+.recit[data-ere="2e"], .arc:has(#arc-2e) { --c-ere: var(--ere-2e); }
+.recit[data-ere="3e"], .arc:has(#arc-3e) { --c-ere: var(--ere-3e); }
+.recit[data-ere="4e"], .arc:has(#arc-4e) { --c-ere: var(--ere-4e); }
+.arc .arc-tete h2 { color: var(--c-ere, var(--rubrique)); }
+.arc .ch-num { color: var(--c-ere, var(--encre-3)); }
+.recit .ch-ere { color: var(--c-ere, var(--rubrique)); }
+.recit .bloc h2 { color: var(--c-ere, var(--rubrique)); }
+/* chapeau et sous-titres un peu plus clairs */
+.chapeau, .hero-sous, .sommaire-intro { color: var(--encre-2); }
+.porte-recit[data-ere="aube"] { --c-ere: var(--ere-aube); } .porte-recit[data-ere="merethique"] { --c-ere: var(--ere-merethique); }
+.porte-recit[data-ere="1e"] { --c-ere: var(--ere-1e); } .porte-recit[data-ere="2e"] { --c-ere: var(--ere-2e); }
+.porte-recit[data-ere="3e"] { --c-ere: var(--ere-3e); } .porte-recit[data-ere="4e"] { --c-ere: var(--ere-4e); }
+.porte-recit .ch-num, .porte-recit .porte-tete h2 { color: var(--c-ere, var(--rubrique)); }
+
+/* ====================================================================== */
+/* Sommaire du récit (14/12/2026) : plus de colonne gauche, tout sur la largeur.
+   En-tête et frise des six ères en bandeau, puis chaque ère : grande image d'un côté, chapitres de l'autre, en alternance. */
+@media (min-width: 64rem) {
+  .sommaire-recit { display: block; max-width: 120rem; margin: 0; padding-inline: clamp(1rem, 3.5vw, 3rem); }
+  .sommaire-recit .sommaire-gauche { position: static; display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 30rem); column-gap: clamp(2rem, 5vw, 6rem); align-items: end; }
+  .sommaire-recit .sommaire-gauche > h1, .sommaire-recit .sommaire-gauche > .sommaire-intro { grid-column: 1; }
+  .sommaire-recit .sommaire-gauche > .reprendre { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+  .sommaire-recit .sommaire-gauche > .frise, .sommaire-recit .sommaire-gauche > .sommaire-liens { grid-column: 1 / -1; }
+  .sommaire-recit .sommaire-gauche .frise { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 2rem; }
+  .sommaire-recit .sommaire-intro { max-width: 52rem; }
+  .sommaire-recit .sommaire-droite { margin-top: 2.4rem; }
+  .sommaire-recit .arc { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(2rem, 4vw, 5rem); margin: 0 0 clamp(3rem, 6vw, 6rem); align-items: start; }
+  .sommaire-recit .arc > .illus-ere { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  .sommaire-recit .arc > .illus-ere img { height: clamp(16rem, 26vw, 30rem); opacity: 1; }
+  .sommaire-recit .arc > .arc-tete { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .sommaire-recit .arc > .arc-liste { grid-column: 2; grid-row: 2; }
+  .sommaire-recit .arc:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .sommaire-recit .arc:nth-child(even) > .illus-ere { grid-column: 2; }
+  .sommaire-recit .arc:nth-child(even) > .arc-tete, .sommaire-recit .arc:nth-child(even) > .arc-liste { grid-column: 1; }
+  .sommaire-recit .arc:not(:has(.illus-ere)) { display: block; }
+  .sommaire-recit .arc-tete h2 { font-size: clamp(1.6rem, 2.4vw, 2.4rem); }
+}
+
+/* ====================================================================== */
+/* L'Arcanaeum : la salle des séries en point and click (app.js, arcanaeum*) */
+/* ====================================================================== */
+.arcanaeum { position: relative; margin: 0 0 clamp(2rem, 5vw, 4rem); }
+.arc-scene {
+  position: relative; overflow: hidden; isolation: isolate;
+  height: clamp(26rem, calc(100dvh - var(--h-entete, 4rem)), 70rem);
+  background: #07101f;
+}
+.arc-scene { touch-action: pan-y; }
+.arc-scene.glisse { cursor: grabbing; }
+.arc-scene.glisse .arc-meuble { pointer-events: none; }
+.arc-camera { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; will-change: transform; }
+.arc-image { display: block; width: 1600px; height: 900px; max-width: none; user-select: none; -webkit-user-drag: none; }
+/* voile : la salle s'assombrit autour du meuble choisi */
+.arc-scene::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, #0A1428 0, #0A1428b0 9rem, transparent 17rem), linear-gradient(0deg, #0A1428 0, transparent 7rem);
+  transition: opacity .6s ease;
+}
+.arcanaeum[data-ouvert] .arc-scene::after { opacity: 0; }
+
+.salle-tete { display: block; position: absolute; z-index: 2; left: clamp(1rem, 3.5vw, 3rem); top: clamp(1.2rem, 4vh, 3rem); max-width: 26rem; transition: opacity .4s ease, transform .4s ease; }
+.salle-tete h1 { border: 0; padding: 0; margin: .1rem 0 .4rem; font-size: clamp(2.2rem, 4.4vw, 4.2rem); line-height: 1; color: var(--rubrique); }
+.salle-tete .surtitre { margin: 0; color: var(--or); letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; }
+.arc-aide { margin: 0; color: var(--encre-2); font-size: 1.05rem; }
+.arc-aide-glisse { display: none; }
+@media (orientation: portrait) { .arc-aide-glisse { display: inline; } }
+.arcanaeum[data-ouvert] .salle-tete { opacity: 0; transform: translateY(-.6rem); pointer-events: none; }
+
+.arc-credit { position: absolute; z-index: 2; left: clamp(1rem, 3.5vw, 3rem); bottom: .6rem; margin: 0; font-size: .82rem; color: var(--encre-3); max-width: calc(100% - 2rem); }
+.arc-credit a { color: var(--encre-2); }
+.arcanaeum[data-ouvert] .arc-credit { opacity: 0; pointer-events: none; }
+
+/* les meubles : invisibles au repos, un liseré d'or et leur nom au survol */
+.arc-meuble {
+  position: absolute; display: block; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer;
+  border-radius: 6px; outline: 2px solid transparent; outline-offset: 2px;
+  transition: outline-color .25s ease, background-color .25s ease, opacity .4s ease;
+}
+.arc-meuble:hover, .arc-meuble:focus-visible { outline-color: #F0D58Ccc; background: #F0D58C14; }
+.arc-meuble:focus-visible { outline-color: var(--or-vif); outline-width: 3px; }
+.arc-nom {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0; white-space: nowrap;
+  padding: .15rem .55rem .25rem; border-radius: 4px; background: #0A1428e6; color: var(--encre);
+  font-size: 16px; line-height: 1.15; pointer-events: none; opacity: .94; transition: opacity .3s ease;
+  transform: translateX(-50%) scale(var(--inv, 1)); transform-origin: 50% 100%;
+}
+.arc-nom em { font-style: normal; color: var(--or-vif); font-size: 14px; }
+.arc-nom small { color: var(--encre-2); font-size: 13px; }
+.arc-toutes .arc-nom { bottom: auto; top: 50%; transform: translate(-50%, -50%) scale(var(--inv, 1)); transform-origin: 50% 50%; }
+.arcanaeum[data-ouvert] .arc-nom { opacity: 0; }
+.arcanaeum[data-ouvert] .arc-meuble:not([data-meuble]) { opacity: 0; }
+
+/* l'étagère ouverte : liste des séries du meuble, à droite (grand écran) ou en bas (téléphone) */
+.arc-etagere {
+  position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; width: 45%;
+  display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(1.2rem, 3vh, 2.4rem) clamp(1rem, 3vw, 2.6rem) 2rem;
+  background: linear-gradient(90deg, #0A142800 0, #0A1428ee 3rem, #0A1428 6rem);
+  opacity: 0; transform: translateX(2rem); transition: opacity .45s ease, transform .45s ease;
+}
+.arc-etagere[hidden] { display: none; }
+.arc-etagere.visible { opacity: 1; transform: none; }
+.arc-etagere-tete { display: flex; padding-left: 4rem; }
+.arc-retour { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .2rem; border: 0; background: none; color: var(--lien); font: inherit; font-size: 1rem; cursor: pointer; }
+.arc-retour:hover { color: var(--lien-vif); }
+.arc-retour svg { width: 1.1em; height: 1.1em; }
+.arc-etagere h2 { margin: .6rem 0 .1rem 4rem; font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--rubrique); line-height: 1.05; }
+.arc-etagere-sous { margin: 0 0 1rem 4rem; color: var(--or); }
+.arc-livres { list-style: none; margin: 0 0 0 4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: 1.6rem; }
+.arc-livres a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .6rem; align-items: start; min-height: 44px; padding: .5rem 0; border-bottom: 1px solid var(--filet-2); color: var(--encre); text-decoration: none; }
+.arc-livres a:hover .s-titre, .arc-livres a:focus-visible .s-titre { color: var(--lien-vif); }
+.arc-vol { font-size: 1.35rem; line-height: 1.1; color: var(--or-vif); text-align: right; font-variant-numeric: tabular-nums; }
+.arc-livres .s-titre { display: block; font-size: 1.02rem; line-height: 1.25; }
+.arc-livres .l-en, .arc-livres .l-meta { display: block; font-size: .82rem; color: var(--encre-3); line-height: 1.3; }
+.arc-livres .l-meta { color: var(--encre-2); }
+
+@media (max-width: 47.5rem), (orientation: portrait) and (max-width: 64rem) {
+  .arc-scene { height: calc(100dvh - var(--h-entete, 4rem)); min-height: 30rem; }
+  .arc-scene::after { background: linear-gradient(180deg, #0A1428 0, #0A1428aa 7rem, transparent 12rem), linear-gradient(0deg, #0A1428 0, transparent 5rem); }
+  .arc-etagere { top: 42%; width: 100%; padding-top: 1rem; background: linear-gradient(180deg, #0A1428e0 0, #0A1428 2.4rem); transform: translateY(2rem); }
+  .arc-etagere-tete, .arc-etagere h2, .arc-etagere-sous, .arc-livres { padding-left: 0; margin-left: 0; }
+  .arc-etagere h2 { margin-top: 0; }
+  .arc-livres { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-etagere, .salle-tete, .arc-scene::after, .arc-meuble, .arc-nom { transition: none; }
+}
+/* thème clair : la salle reste sombre (c'est une image de nuit), ses textes gardent les couleurs sombres */
+:root[data-theme="light"] .arcanaeum, :root:not([data-theme="dark"]) .arcanaeum {
+  --encre: #F7EFDF; --encre-2: #CBC2AF; --encre-3: #A3ADBD; --rubrique: #E6CC8C; --or: #D8B86E; --or-vif: #F0D58C; --filet-2: #182A45; --lien: #5FD8CB; --lien-vif: #9AF0E6;
 }

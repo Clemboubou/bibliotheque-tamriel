@@ -6,9 +6,9 @@
 
 /* ---------- Palette de la carte (toujours de nuit) ---------- */
 :root {
-  --at-nuit: #010a13; --at-nuit-2: #010a13; --at-or: #c8aa6e; --at-or-vif: #f0e6d2; --at-or-sombre: #785a28;
+  --at-nuit: #0a1428; --at-nuit-2: #0a1428; --at-or: #c8aa6e; --at-or-vif: #f0e6d2; --at-or-sombre: #785a28;
   --at-texte: #f0e6d2; --at-texte-2: #a09b8c; --at-mer-texte: #8fa3ad; --at-focus: #f0e6d2;
-  --at-voile: #010a13a6; --at-bulle: #010a13eb; --at-filet: #3c3c41; --h-entete: 4.5rem;
+  --at-voile: #0a1428a6; --at-bulle: #0a1428eb; --at-filet: #2a4466; --h-entete: 4.5rem;
 }
 
 /* ---------- Page : carte plein cadre ---------- */
@@ -29,7 +29,7 @@
 .atlas-tete { position: absolute; z-index: 2; left: 5.2rem; top: 1rem; max-width: calc(100% - 7rem); pointer-events: none; }
 .atlas-tete h1 {
   margin: 0; font-family: var(--titre); font-weight: 700; font-size: clamp(1.2rem, 2.2vw, 1.7rem); letter-spacing: .16em; text-transform: uppercase;
-  color: var(--at-texte); text-shadow: 0 1px 2px #000, 0 0 14px #010a13;
+  color: var(--at-texte); text-shadow: 0 1px 2px #000, 0 0 14px #0a1428;
 }
 .atlas-fil { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .45rem; margin: .1rem 0 0; min-height: 2.75rem; color: var(--at-texte-2); font-size: .95rem; text-shadow: 0 1px 6px #000; }
 .atlas-fil > * { pointer-events: auto; }
@@ -61,11 +61,11 @@
 }
 .at-region.survol path, .at-region:hover path { fill: rgba(240, 230, 210, .13); stroke: #f0e6d2; stroke-width: calc(var(--u) * 1.6px); }
 .atlas[data-choix] .at-region:not(.famille) path { fill: var(--at-voile); }
-.atlas[data-choix] .at-region:not(.famille).survol path, .atlas[data-choix] .at-region:not(.famille):hover path { fill: #010a1366; }
+.atlas[data-choix] .at-region:not(.famille).survol path, .atlas[data-choix] .at-region:not(.famille):hover path { fill: #0a142866; }
 .at-region.choisie path { fill: rgba(0, 0, 0, 0); stroke: #f0e6d266; }
 .at-region:focus-visible path { stroke: var(--at-focus); stroke-width: calc(var(--u) * 3px); fill: color-mix(in srgb, var(--teinte) 22%, #00000000); }
 .at-contour { fill: none; stroke: var(--at-or-vif); stroke-width: calc(var(--u) * 2.2px); stroke-linejoin: round; opacity: .95; }
-.atlas:not(.en-vol) .at-contour { filter: drop-shadow(0 0 calc(var(--u) * 3px) #010a13); }
+.atlas:not(.en-vol) .at-contour { filter: drop-shadow(0 0 calc(var(--u) * 3px) #0a1428); }
 .at-contour.trace { stroke-dasharray: 1; animation: at-contour 1.2s cubic-bezier(.5, .1, .3, 1) both; }
 @keyframes at-contour { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
@@ -80,12 +80,12 @@
 .at-blason { cursor: pointer; transition: opacity .4s ease; }
 .at-blason .at-m { transition: transform .25s cubic-bezier(.2, .8, .3, 1.3); }
 .md-halo { fill: #f0e6d2; opacity: 0; transition: opacity .25s ease; }
-.md-fond { fill: #010a13; stroke: var(--at-or); stroke-width: 1.4; }
+.md-fond { fill: #0a1428; stroke: var(--at-or); stroke-width: 1.4; }
 .md-anneau { fill: none; stroke: #c8aa6e55; stroke-width: .8; }
 .md-icone { fill: var(--at-or); color: var(--at-or); }
 .md-nom {
   font-weight: 700; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; fill: var(--at-texte);
-  paint-order: stroke; stroke: #010a13; stroke-width: 3.4px; stroke-linejoin: round;
+  paint-order: stroke; stroke: #0a1428; stroke-width: 3.4px; stroke-linejoin: round;
 }
 .md-nom.petit { font-size: 10.5px; letter-spacing: .14em; }
 .md-fleche { fill: var(--at-or); opacity: .85; }
@@ -103,18 +103,18 @@
 .at-villes-region.visible .at-ville .at-m { animation: at-apparaitre .45s cubic-bezier(.2, .8, .3, 1.3) both; animation-delay: calc(var(--k, 0) * 45ms + 200ms); }
 @keyframes at-apparaitre { from { opacity: 0; transform: scale(calc(var(--u) * var(--ech, 1) * .3)); } to { opacity: 1; transform: scale(calc(var(--u) * var(--ech, 1))); } }
 .at-cible { fill: transparent; }
-.vl-fond { fill: #010a13; stroke: var(--at-or); stroke-width: 1.3; }
+.vl-fond { fill: #0a1428; stroke: var(--at-or); stroke-width: 1.3; }
 .vl-etoile, .vl-point, .vl-lieu { fill: var(--at-or-vif); }
 .at-ville text {
   font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; fill: var(--at-texte);
-  paint-order: stroke; stroke: #010a13; stroke-width: 3.2px; stroke-linejoin: round;
+  paint-order: stroke; stroke: #0a1428; stroke-width: 3.2px; stroke-linejoin: round;
 }
 .at-ville.rang-1 text { font-size: 12.5px; }
 .at-ville.rang-3 text { font-size: 10px; font-weight: 400; }
 .at-ville.rang-4 text { font-family: var(--serif) !important; font-style: italic; font-weight: 400; letter-spacing: .04em; text-transform: none; font-size: 12px; fill: var(--at-or); }
 .at-villes-region.secondaire .at-ville text { font-size: 9.5px; font-weight: 400; }
 .at-ville:hover .vl-fond, .at-ville.active .vl-fond { fill: var(--at-texte); stroke: var(--at-texte); }
-.at-ville:hover .vl-etoile, .at-ville:hover .vl-point, .at-ville:hover .vl-lieu, .at-ville.active .vl-etoile, .at-ville.active .vl-point, .at-ville.active .vl-lieu { fill: #010a13; }
+.at-ville:hover .vl-etoile, .at-ville:hover .vl-point, .at-ville:hover .vl-lieu, .at-ville.active .vl-etoile, .at-ville.active .vl-point, .at-ville.active .vl-lieu { fill: #0a1428; }
 .at-ville:hover text, .at-ville.active text { fill: var(--at-or-vif); }
 .at-ville:focus-visible .at-cible { fill: none; stroke: var(--at-focus); stroke-width: 2.5; }
 .at-ville.active .at-cible { stroke: var(--at-focus); stroke-width: 2; fill: none; animation: at-pulse 1.3s ease-out 3; transform-origin: center; }
@@ -135,7 +135,7 @@
 }
 .atlas-bulle[hidden] { display: none; }
 .atlas-bulle > div { display: grid; gap: .05rem; }
-.atlas-bulle .bulle-blason { flex: none; width: 2.6rem; height: 2.6rem; padding: .45rem; border-radius: 50%; border: 1px solid var(--at-or); background: #010a13; fill: var(--at-or); }
+.atlas-bulle .bulle-blason { flex: none; width: 2.6rem; height: 2.6rem; padding: .45rem; border-radius: 50%; border: 1px solid var(--at-or); background: #0a1428; fill: var(--at-or); }
 .atlas-bulle strong { font-family: var(--titre); font-weight: 700; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; color: var(--at-texte); }
 .atlas-bulle span { font-size: .8rem; color: #cdbe91; font-family: var(--titre); font-style: italic; letter-spacing: .02em; }
 .atlas-bulle em { font-size: .8rem; color: var(--at-texte-2); font-style: normal; font-family: var(--sans); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -156,7 +156,7 @@
 /* Écran d'accueil : « Explorez et découvrez Tamriel » */
 .atlas-intro {
   position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 1.5rem;
-  background: #010a13b8;
+  background: #0a1428b8;
   animation: at-poser .8s ease both;
 }
 .atlas-intro[hidden] { display: none; }
@@ -164,13 +164,13 @@
 .at-svg { transition: filter .9s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
 .intro-boite { display: grid; justify-items: center; text-align: center; gap: .5rem; max-width: 38rem; }
 .intro-sur { margin: 0; font-family: var(--titre); font-weight: 700; font-size: clamp(.85rem, 1.6vw, 1.1rem); letter-spacing: .3em; text-transform: uppercase; color: var(--at-or); }
-.intro-titre { margin: 0; font-family: var(--titre); font-weight: 700; font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--at-texte); text-shadow: 0 2px 18px #010a13; }
+.intro-titre { margin: 0; font-family: var(--titre); font-weight: 700; font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--at-texte); text-shadow: 0 2px 18px #0a1428; }
 .intro-filet { position: relative; display: block; width: min(22rem, 70vw); height: 1px; margin: .9rem 0 .6rem; background: var(--at-or-sombre); }
-.intro-filet::after { content: ""; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; margin-left: -4px; transform: rotate(45deg); background: #010a13; border: 1px solid var(--at-or); }
+.intro-filet::after { content: ""; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; margin-left: -4px; transform: rotate(45deg); background: #0a1428; border: 1px solid var(--at-or); }
 .intro-texte { margin: 0 0 1rem; color: var(--at-texte-2); font-size: 1rem; }
 .intro-bouton {
   min-height: 3rem; padding: .75rem 2.4rem; border: 2px solid var(--at-or); background: #1e2328; color: var(--at-texte); cursor: pointer;
-  box-shadow: inset 0 0 0 2px #010a13; font-family: var(--titre); font-weight: 700; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; transition: border-color .25s, background .25s;
+  box-shadow: inset 0 0 0 2px #0a1428; font-family: var(--titre); font-weight: 700; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; transition: border-color .25s, background .25s;
 }
 .intro-bouton:hover { border-color: var(--at-texte); background: #2a3038; }
 .intro-bouton:focus-visible { outline: 3px solid var(--at-focus); outline-offset: 3px; }
@@ -213,7 +213,7 @@
 .atlas-puce[aria-pressed="true"], .atlas-puce.active { border-color: var(--or); box-shadow: none; background: none; }
 .atlas-puce.petite { font-size: .92rem; padding: .25rem .75rem; }
 .atlas-puce .ico { width: 1rem; height: 1rem; }
-.puce-blason { flex: none; width: 1.9rem; height: 1.9rem; padding: .3rem; border-radius: 50%; border: 1px solid #c8aa6e; background: #010a13; fill: #c8aa6e; }
+.puce-blason { flex: none; width: 1.9rem; height: 1.9rem; padding: .3rem; border-radius: 50%; border: 1px solid #c8aa6e; background: #0a1428; fill: #c8aa6e; }
 .puce-peuple { color: var(--encre-2); font-size: .82rem; }
 .puce-ville { flex: none; width: .55rem; height: .55rem; background: var(--rubrique); border-radius: 50%; }
 .puce-ville.rang-1 { border-radius: 0; transform: rotate(45deg); }
@@ -225,7 +225,7 @@
 
 /* ---------- Panneau (tiroir) : sombre et doré quand la carte est affichée ---------- */
 :root:has(#vue-atlas:not([hidden])) .tiroir {
-  --papier: #010a13; --papier-2: #1e2328; --fond: #010a13;
+  --papier: #0a1428; --papier-2: #1e2328; --fond: #0a1428;
   --encre: #F0E6D2; --encre-2: #A09B8C; --encre-3: #8C877A;
   --filet: #3c3c41; --filet-2: #1e2328;
   --rubrique: #CDBE91; --rubrique-doux: #CDBE9112; --or: #C8AA6E; --or-vif: #F0E6D2; --bronze: #785A28;
@@ -233,14 +233,14 @@
   --c-horsjeu: #BDA9D8; --c-horsjeu-f: transparent; --c-theorie: #A09B8C; --c-theorie-f: transparent;
   --ere-aube: var(--rubrique); --ere-merethique: var(--rubrique); --ere-1e: var(--rubrique); --ere-2e: var(--rubrique); --ere-3e: var(--rubrique); --ere-4e: var(--rubrique);
   color-scheme: dark; color: var(--encre);
-  background: #010a13; border-left: 1px solid #3c3c41; box-shadow: none;
+  background: #0a1428; border-left: 1px solid #22385a; box-shadow: none;
 }
 :root:has(#vue-atlas:not([hidden])) .tiroir .e-nom { font-family: var(--titre); letter-spacing: .12em; text-transform: uppercase; }
 
 /* ---------- Compléments du tiroir ---------- */
 .atlas-extra { margin-top: 1.6rem; padding-top: .4rem; border-top: 0; }
 .atlas-identite { display: flex; align-items: center; gap: .8rem; margin: .8rem 0 .6rem; }
-.id-blason { flex: none; width: 3.6rem; height: 3.6rem; padding: .6rem; border-radius: 50%; border: 1.5px solid #c8aa6e; background: #010a13; fill: #c8aa6e; box-shadow: none; }
+.id-blason { flex: none; width: 3.6rem; height: 3.6rem; padding: .6rem; border-radius: 50%; border: 1.5px solid #c8aa6e; background: #0a1428; fill: #c8aa6e; box-shadow: none; }
 .id-sous { margin: 0; font-family: var(--titre); font-style: italic; font-size: 1rem; letter-spacing: .02em; color: var(--rubrique); }
 /* chiffres posés en ligne, comme « 01 / 05 » chez Riot : pas de cases */
 .atlas-stats { display: flex; flex-wrap: wrap; gap: .8rem 2.2rem; margin: 1rem 0 1.2rem; border: 0; background: none; }
@@ -273,7 +273,7 @@
 .atlas-chapitres .ch-date { font-size: .85rem; color: var(--encre-2); }
 .atlas-liees a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .25rem .8rem .25rem 0; border: 0; border-radius: 0; text-decoration: none; color: var(--encre); font: 600 1rem var(--titre); background: none; }
 .atlas-liees a:hover { color: var(--rubrique); }
-.liee-mono { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; transform: rotate(45deg); border: 1px solid #c8aa6e; background: #010a13; color: #c8aa6e; font-family: var(--titre); font-weight: 700; font-size: .95rem; }
+.liee-mono { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; transform: rotate(45deg); border: 1px solid #c8aa6e; background: #0a1428; color: #c8aa6e; font-family: var(--titre); font-weight: 700; font-size: .95rem; }
 .liee-mono > * { transform: rotate(-45deg); }
 
 /* ---------- Accueil : porte de l'atlas ---------- */
@@ -289,7 +289,7 @@
 .mini-carte .at-region path { transition: none; stroke: #f0e6d22e; stroke-width: 2px; }
 .porte-atlas-texte {
   position: absolute; inset: 0; z-index: 1; display: grid; align-content: center; gap: .1rem; padding: .5rem 1rem;
-  padding-left: 2rem; background: none; text-shadow: 0 1px 2px #010a13, 0 0 12px #010a13;
+  padding-left: 2rem; background: none; text-shadow: 0 1px 2px #0a1428, 0 0 12px #0a1428;
 }
 .porte-atlas-titre { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--titre); font-weight: 700; font-size: 1.3rem; color: #f0e6d2; letter-spacing: .06em; text-transform: uppercase; }
 .porte-atlas-titre .ico { display: none; }

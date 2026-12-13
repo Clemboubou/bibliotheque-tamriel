@@ -1048,12 +1048,179 @@ function pageSeries() {
   const jeuxDe = (s) => [...new Set(s.volumes.flatMap((n) => I.o[n][9]).filter((j) => I.jeux[j].parent < 0))].map((j) => I.jeux[j].lib);
   const lignes = liste.map((s) => `<li><a href="#/serie/${encodeURIComponent(s.id)}"><span><span class="s-titre">${esc(s.titre)}</span>${s.titre !== s.en ? `<span class="l-en" lang="en">${esc(s.en)}</span>` : ""}<span class="l-meta">${esc(jeuxDe(s).join(", "))}</span></span><span class="n"><span class="n-chiffre">${s.volumes.length}</span> ${s.volumes.length > 1 ? "volumes" : "volume"}</span></a></li>`).join("");
   if (!$("#filtre-series")) {
-    vue.innerHTML = `<div class="page-series"><div class="series-gauche"><h1>Séries</h1><p class="sous">${pluriel(I.series.filter((s) => s.volumes.length).length, "série", "séries")}, dans l'ordre des volumes</p>
+    vue.innerHTML = `${arcanaeumHtml()}<div class="page-series" id="toutes-series"><div class="series-gauche"><h1>Toutes les séries</h1><p class="sous">${pluriel(I.series.filter((s) => s.volumes.length).length, "série", "séries")}, dans l'ordre des volumes</p>
 <input class="champ-auteur" id="filtre-series" type="search" placeholder="Chercher une série" aria-label="Chercher une série"></div><ul class="series-liste" id="series-liste"></ul></div>`;
     $("#filtre-series").addEventListener("input", (e) => { filtreSeries = e.target.value; pageSeries(); });
-  }
+    arcanaeumBrancher();
+  } else arcanaeumCadrer(false);
   $("#series-liste").innerHTML = lignes || `<li class="vide">Aucune série.</li>`;
 }
+/* ---------------------------------------------------------------------- */
+/* L'Arcanaeum : la salle des séries, en point and click.
+   Image officielle d'Online (« Coldharbour Arcanaeum Furnishing Pack », boutique à couronnes, UESP),
+   agrandie ×2 par Real-ESRGAN pour rester nette au zoom. Chaque meuble range une famille de séries ;
+   un clic fait voler la caméra jusqu'au meuble (transition en légère perspective), l'étagère s'ouvre à côté. */
+const ARC = { W: 1600, H: 900, k: 1, tx: 0, ty: 0, ouvert: null, pret: false };
+const ARC_MEUBLES = [
+  // x, y, l, h en % de l'image ; jeux : séries dont le plus ancien jeu est l'un d'eux ; online : quart alphabétique des séries d'Online
+  { id: "pile", nom: "La pile des anciens", x: 15.5, y: 64, l: 10.5, h: 11, jeux: ["arena", "daggerfall", "battlespire", "redguard", "shadowkey"] },
+  { id: "morrowind", nom: "Morrowind", x: 9.5, y: 43, l: 11.5, h: 22, jeux: ["morrowind"] },
+  { id: "oblivion", nom: "Oblivion", x: 21, y: 30, l: 12, h: 38, jeux: ["oblivion", "oblivion-mobile"] },
+  { id: "online-1", nom: "Online", x: 31, y: 43, l: 9, h: 21, online: 0 },
+  { id: "toutes", nom: "Toutes les séries", x: 40.5, y: 37.5, l: 14.5, h: 27, toutes: true },
+  { id: "online-2", nom: "Online", x: 55.5, y: 43, l: 9, h: 21, online: 1 },
+  { id: "skyrim", nom: "Skyrim", x: 64.5, y: 30, l: 10.5, h: 38, jeux: ["skyrim", "stormhold", "dawnstar"] },
+  { id: "online-3", nom: "Online", x: 75, y: 43, l: 14, h: 22, online: 2 },
+  { id: "online-4", nom: "Online", x: 69, y: 66.5, l: 10, h: 9, online: 3 },
+];
+const cleTri = (t) => normaliser(t).replace(/^(the|le|la|les|l')\s*/, "");
+function arcanaeumRanger() {
+  if (ARC.rang) return ARC.rang;
+  const ordre = I.jeux.filter((j) => j.parent < 0).map((j) => j.i);
+  const premier = (s) => { const js = new Set(s.volumes.flatMap((n) => I.jeuxAnc[n]).map((j) => (I.jeux[j].parent >= 0 ? I.jeux[j].parent : j))); return ordre.find((j) => js.has(j)); };
+  const series = I.series.filter((s) => s.volumes.length).sort((a, b) => cleTri(a.titre).localeCompare(cleTri(b.titre), "fr", { numeric: true }));
+  const rang = new Map(ARC_MEUBLES.map((m) => [m.id, []]));
+  const online = [];
+  for (const s of series) {
+    const code = I.jeux[premier(s)]?.code;
+    const m = ARC_MEUBLES.find((m) => m.jeux?.includes(code));
+    if (m) rang.get(m.id).push(s); else online.push(s);
+  }
+  const q = Math.ceil(online.length / 4);
+  for (let k = 0; k < 4; k++) {
+    const part = online.slice(k * q, (k + 1) * q), m = ARC_MEUBLES.find((x) => x.online === k);
+    rang.set(m.id, part);
+    if (part.length) m.sous = `${part[0].titre.replace(/^(the|le|la|les|l')\s*/i, "")[0].toUpperCase()} – ${part[part.length - 1].titre.replace(/^(the|le|la|les|l')\s*/i, "")[0].toUpperCase()}`;
+  }
+  rang.set("toutes", series);
+  return (ARC.rang = rang);
+}
+function arcanaeumHtml() {
+  const rang = arcanaeumRanger();
+  const zones = ARC_MEUBLES.map((m) => `<button type="button" class="arc-meuble${m.toutes ? " arc-toutes" : ""}" data-meuble="${m.id}" style="left:${m.x}%;top:${m.y}%;width:${m.l}%;height:${m.h}%" aria-label="${esc(m.nom)}${m.sous ? " " + m.sous : ""} : ${rang.get(m.id).length} séries"><span class="arc-nom"><span>${esc(m.nom)}</span>${m.sous ? `<em>${esc(m.sous)}</em>` : ""}<small>${rang.get(m.id).length} séries</small></span></button>`).join("");
+  return `<section class="arcanaeum" id="arcanaeum" aria-label="L'Arcanaeum : la salle des séries">
+<div class="arc-scene" id="arc-scene"><div class="arc-camera" id="arc-camera">
+<img class="arc-image" src="assets/illus/arcanaeum-2880.webp" alt="Une bibliothèque de Coldharbour : rayonnages, deux tours à livres, un grand sceau au centre, une pile de livres et des coffres" width="1600" height="900" decoding="async">
+${zones}</div>
+<header class="salle-tete"><p class="surtitre">Séries</p><h1>L'Arcanaeum</h1><p class="arc-aide">Chaque meuble range une famille de séries. Choisis-en un.<span class="arc-aide-glisse"> Fais glisser la salle pour voir les autres.</span></p></header>
+<p class="arc-credit">Image : « Coldharbour Arcanaeum Furnishing Pack », The Elder Scrolls Online (boutique à couronnes) · <a href="https://en.uesp.net/wiki/File:ON-crown_store-Coldharbour_Arcanaeum_Furnishing_Pack.jpg" target="_blank" rel="noopener">UESP</a> · agrandie ×2</p>
+<div class="arc-etagere" id="arc-etagere" hidden role="dialog" aria-labelledby="arc-etagere-titre">
+<div class="arc-etagere-tete"><button type="button" class="arc-retour" data-arc-retour>${ico("arrow-left")}<span>La salle</span></button></div>
+<h2 id="arc-etagere-titre"></h2><p class="arc-etagere-sous"></p><ol class="arc-livres" id="arc-livres"></ol></div>
+</div></section>`;
+}
+function arcanaeumZone() { const sc = $("#arc-scene"); return sc ? { w: sc.clientWidth, h: sc.clientHeight, sc } : null; }
+// cadrage de la salle : la bande des meubles (x 8–92 %, y 26–80 %) toujours entière, l'image couvre la scène quand c'est possible
+function arcanaeumVueSalle() {
+  const z = arcanaeumZone(); if (!z) return null;
+  const bw = 0.84 * ARC.W, bh = 0.54 * ARC.H;
+  const kBande = Math.min(z.w / bw, z.h / bh), kCouvre = Math.max(z.w / ARC.W, z.h / ARC.H);
+  // écran en hauteur (téléphone, tablette) : la salle remplit la moitié de la hauteur et on la fait glisser du doigt
+  ARC.glisse = z.h > z.w;
+  const k = ARC.glisse ? Math.min(kCouvre, 0.6 * z.h / bh) : Math.min(kBande, kCouvre);
+  const cx = ARC.glisse ? ARC.cxGlisse ?? 0.5 * ARC.W : 0.5 * ARC.W, cy = 0.53 * ARC.H;
+  let tx = z.w / 2 - cx * k, ty = z.h / 2 - cy * k;
+  // pas de vide au bord si l'image est assez grande
+  if (ARC.W * k >= z.w) tx = Math.min(0, Math.max(z.w - ARC.W * k, tx));
+  if (ARC.H * k >= z.h) ty = Math.min(0, Math.max(z.h - ARC.H * k, ty));
+  return { k, tx, ty };
+}
+function arcanaeumVueMeuble(m) {
+  const z = arcanaeumZone(); if (!z) return null;
+  const etroit = z.h > z.w;
+  // grand écran : le meuble dans les 55 % de gauche, l'étagère à droite ; téléphone : le meuble en haut, l'étagère en bas
+  const zw = etroit ? z.w : z.w * 0.55, zh = etroit ? z.h * 0.42 : z.h;
+  const mw = (m.l / 100) * ARC.W, mh = (m.h / 100) * ARC.H;
+  const base = arcanaeumVueSalle().k;
+  const k = Math.min(zw * 0.82 / mw, zh * 0.8 / mh, base * 4);
+  const cx = ((m.x + m.l / 2) / 100) * ARC.W, cy = ((m.y + m.h / 2) / 100) * ARC.H;
+  return { k, tx: zw / 2 - cx * k, ty: zh / 2 - cy * k };
+}
+const arcT = (v) => `translate(${v.tx}px, ${v.ty}px) scale(${v.k})`;
+function arcanaeumAller(v, anime = true) {
+  const cam = $("#arc-camera"); if (!cam || !v) return Promise.resolve();
+  const de = { k: ARC.k, tx: ARC.tx, ty: ARC.ty };
+  Object.assign(ARC, v);
+  // les étiquettes des meubles gardent une taille lisible quel que soit le zoom (au moins 0,85 × leur taille)
+  cam.style.setProperty("--inv", String(Math.max(0.85, 1 / v.k)));
+  const fin = arcT(v);
+  if (!anime || matchMedia("(prefers-reduced-motion: reduce)").matches || !cam.animate) { cam.style.transform = fin; return Promise.resolve(); }
+  // vol de caméra : on recule un peu et on s'incline pendant le trajet, puis on se pose (façon Google Maps, sans flou)
+  const recul = Math.min(de.k, v.k) * 0.9;
+  const mi = { k: recul, tx: (de.tx + v.tx) / 2 + ((de.k + v.k) / 2 - recul) * ARC.W / 2, ty: (de.ty + v.ty) / 2 + ((de.k + v.k) / 2 - recul) * ARC.H / 2 };
+  const a = cam.animate([
+    { transform: `perspective(1600px) ${arcT(de)} rotateX(0deg)` },
+    { transform: `perspective(1600px) ${arcT(mi)} rotateX(7deg)`, offset: 0.45 },
+    { transform: `perspective(1600px) ${fin} rotateX(0deg)` },
+  ], { duration: 1150, easing: "cubic-bezier(.55, 0, .25, 1)" });
+  cam.style.transform = fin;
+  return a.finished.catch(() => {});
+}
+function arcanaeumCadrer(anime) {
+  const m = ARC.ouvert && ARC_MEUBLES.find((x) => x.id === ARC.ouvert);
+  arcanaeumAller(m ? arcanaeumVueMeuble(m) : arcanaeumVueSalle(), anime);
+}
+function arcanaeumOuvrir(id) {
+  const m = ARC_MEUBLES.find((x) => x.id === id); if (!m) return;
+  if (m.toutes) { const t = $("#toutes-series"); t?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); setTimeout(() => $("#filtre-series")?.focus({ preventScroll: true }), 500); return; }
+  ARC.ouvert = id;
+  const ar = $("#arcanaeum"); ar.dataset.ouvert = id;
+  const series = arcanaeumRanger().get(id);
+  const jeuxDe = (s) => [...new Set(s.volumes.flatMap((n) => I.o[n][9]).map((j) => (I.jeux[j].parent >= 0 ? I.jeux[j].parent : j)))].map((j) => I.jeux[j].lib);
+  $("#arc-etagere-titre").textContent = m.nom;
+  $(".arc-etagere-sous").textContent = `${m.sous ? m.sous + " · " : ""}${pluriel(series.length, "série", "séries")}`;
+  $("#arc-livres").innerHTML = series.map((s) => `<li><a href="#/serie/${encodeURIComponent(s.id)}"><span class="arc-vol">${s.volumes.length}</span><span><span class="s-titre">${esc(s.titre)}</span>${s.titre !== s.en ? `<span class="l-en" lang="en">${esc(s.en)}</span>` : ""}<span class="l-meta">${esc(jeuxDe(s).join(", "))}</span></span></a></li>`).join("");
+  const et = $("#arc-etagere"); et.hidden = false; et.scrollTop = 0;
+  window.BTSons?.jouer("ouvre", 200);
+  arcanaeumAller(arcanaeumVueMeuble(m)).then(() => { if (ARC.ouvert === id) et.classList.add("visible"); });
+  requestAnimationFrame(() => et.classList.add("visible"));
+}
+function arcanaeumFermer() {
+  if (!ARC.ouvert) return;
+  ARC.ouvert = null;
+  const ar = $("#arcanaeum"); delete ar.dataset.ouvert;
+  const et = $("#arc-etagere"); et.classList.remove("visible"); setTimeout(() => { if (!ARC.ouvert) et.hidden = true; }, 300);
+  window.BTSons?.jouer("ferme", 200);
+  arcanaeumAller(arcanaeumVueSalle());
+}
+function arcanaeumBrancher() {
+  ARC.ouvert = null; ARC.cxGlisse = null;
+  const ar = $("#arcanaeum"); if (!ar) return;
+  // glisser pour parcourir la salle quand elle déborde (écran en hauteur)
+  const sc = $("#arc-scene", ar), cam = $("#arc-camera", ar);
+  let tenu = null, aGlisse = false;
+  sc.addEventListener("pointerdown", (e) => {
+    if (!ARC.glisse || ARC.ouvert || e.target.closest(".arc-etagere") || e.button > 0) return;
+    tenu = { x: e.clientX, tx: ARC.tx, id: e.pointerId }; aGlisse = false;
+  });
+  sc.addEventListener("pointermove", (e) => {
+    if (!tenu || e.pointerId !== tenu.id) return;
+    const dx = e.clientX - tenu.x;
+    if (!aGlisse && Math.abs(dx) < 8) return;
+    if (!aGlisse) { aGlisse = true; sc.setPointerCapture(e.pointerId); sc.classList.add("glisse"); }
+    const z = arcanaeumZone();
+    ARC.tx = Math.min(0, Math.max(z.w - ARC.W * ARC.k, tenu.tx + dx));
+    ARC.cxGlisse = (z.w / 2 - ARC.tx) / ARC.k;
+    cam.style.transform = arcT(ARC);
+  });
+  const lacher = () => { if (!tenu) return; tenu = null; sc.classList.remove("glisse"); };
+  sc.addEventListener("pointerup", lacher); sc.addEventListener("pointercancel", lacher);
+  sc.addEventListener("click", (e) => { if (aGlisse) { e.stopPropagation(); e.preventDefault(); aGlisse = false; } }, true);
+  ar.addEventListener("click", (e) => {
+    const b = e.target.closest(".arc-meuble");
+    if (b) { if (ARC.ouvert === b.dataset.meuble) return; arcanaeumOuvrir(b.dataset.meuble); return; }
+    if (e.target.closest("[data-arc-retour]")) { arcanaeumFermer(); return; }
+    if (ARC.ouvert && !e.target.closest(".arc-etagere") && e.target.closest(".arc-scene")) arcanaeumFermer();
+  });
+  // l'image haute définition (5760 px) remplace la 2880 dès qu'elle est prête
+  const img = $(".arc-image", ar), hd = new Image();
+  hd.onload = () => { img.src = hd.src; }; hd.src = "assets/illus/arcanaeum-5760.webp";
+  arcanaeumAller(arcanaeumVueSalle(), false);
+  if (!ARC.obs && window.ResizeObserver) { ARC.obs = new ResizeObserver(() => arcanaeumCadrer(false)); }
+  ARC.obs?.disconnect(); ARC.obs?.observe($("#arc-scene"));
+}
+addEventListener("keydown", (e) => { if (e.key === "Escape" && ARC.ouvert && vueActuelle === "vue-series") arcanaeumFermer(); });
+
 function pageSerie(id) {
   const vue = $("#vue-series");
   const s = I.serieParId.get(id);

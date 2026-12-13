@@ -53,6 +53,7 @@
     if (el.closest(".nav")) return jouer("onglet");
     if (el.classList.contains("intro-bouton")) return jouer("valider");
     if (el.closest(".at-svg")) return; // la carte a ses propres sons (panneau)
+    if (el.closest(".arc-meuble, [data-arc-retour]")) return; // la salle des séries joue ses propres sons
     if (el.matches("a[href^='#/o/']")) return; // le livre s'ouvre avec son propre son
     if (el.matches("[aria-pressed='true']")) return jouer("boutonOff");
     jouer(el.tagName === "A" ? "onglet" : "bouton");

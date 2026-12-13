@@ -1065,11 +1065,11 @@ const ARC_MEUBLES = [
   // x, y, l, h en % de l'image ; jeux : séries dont le plus ancien jeu est l'un d'eux ; online : quart alphabétique des séries d'Online
   { id: "pile", nom: "La pile des anciens", x: 15.5, y: 64, l: 10.5, h: 11, jeux: ["arena", "daggerfall", "battlespire", "redguard", "shadowkey"] },
   { id: "morrowind", nom: "Morrowind", x: 9.5, y: 43, l: 11.5, h: 22, jeux: ["morrowind"] },
-  { id: "oblivion", nom: "Oblivion", x: 21, y: 30, l: 12, h: 38, jeux: ["oblivion", "oblivion-mobile"] },
+  { id: "oblivion", nom: "Oblivion", dedans: true, x: 21, y: 30, l: 12, h: 38, jeux: ["oblivion", "oblivion-mobile"] },
   { id: "online-1", nom: "Online", x: 31, y: 43, l: 9, h: 21, online: 0 },
   { id: "toutes", nom: "Toutes les séries", x: 40.5, y: 37.5, l: 14.5, h: 27, toutes: true },
   { id: "online-2", nom: "Online", x: 55.5, y: 43, l: 9, h: 21, online: 1 },
-  { id: "skyrim", nom: "Skyrim", x: 64.5, y: 30, l: 10.5, h: 38, jeux: ["skyrim", "stormhold", "dawnstar"] },
+  { id: "skyrim", nom: "Skyrim", dedans: true, x: 64.5, y: 30, l: 10.5, h: 38, jeux: ["skyrim", "stormhold", "dawnstar"] },
   { id: "online-3", nom: "Online", x: 75, y: 43, l: 14, h: 22, online: 2 },
   { id: "online-4", nom: "Online", x: 69, y: 66.5, l: 10, h: 9, online: 3 },
 ];
@@ -1097,13 +1097,13 @@ function arcanaeumRanger() {
 }
 function arcanaeumHtml() {
   const rang = arcanaeumRanger();
-  const zones = ARC_MEUBLES.map((m) => `<button type="button" class="arc-meuble${m.toutes ? " arc-toutes" : ""}" data-meuble="${m.id}" style="left:${m.x}%;top:${m.y}%;width:${m.l}%;height:${m.h}%" aria-label="${esc(m.nom)}${m.sous ? " " + m.sous : ""} : ${rang.get(m.id).length} séries"><span class="arc-nom"><span>${esc(m.nom)}</span>${m.sous ? `<em>${esc(m.sous)}</em>` : ""}<small>${rang.get(m.id).length} séries</small></span></button>`).join("");
+  const zones = ARC_MEUBLES.map((m) => `<button type="button" class="arc-meuble${m.toutes ? " arc-toutes" : ""}${m.dedans ? " arc-dedans" : ""}" data-meuble="${m.id}" style="left:${m.x}%;top:${m.y}%;width:${m.l}%;height:${m.h}%" aria-label="${esc(m.nom)}${m.sous ? " " + m.sous : ""} : ${rang.get(m.id).length} séries"><span class="arc-nom"><span>${esc(m.nom)}</span>${m.sous ? `<em>${esc(m.sous)}</em>` : ""}<small>${rang.get(m.id).length} séries</small></span></button>`).join("");
   return `<section class="arcanaeum" id="arcanaeum" aria-label="L'Arcanaeum : la salle des séries">
 <div class="arc-scene" id="arc-scene"><div class="arc-camera" id="arc-camera">
 <img class="arc-image" src="assets/illus/arcanaeum-2880.webp" alt="Une bibliothèque de Coldharbour : rayonnages, deux tours à livres, un grand sceau au centre, une pile de livres et des coffres" width="1600" height="900" decoding="async">
 ${zones}</div>
 <header class="salle-tete"><p class="surtitre">Séries</p><h1>L'Arcanaeum</h1><p class="arc-aide">Chaque meuble range une famille de séries. Choisis-en un.<span class="arc-aide-glisse"> Fais glisser la salle pour voir les autres.</span></p></header>
-<p class="arc-credit">Image : « Coldharbour Arcanaeum Furnishing Pack », The Elder Scrolls Online (boutique à couronnes) · <a href="https://en.uesp.net/wiki/File:ON-crown_store-Coldharbour_Arcanaeum_Furnishing_Pack.jpg" target="_blank" rel="noopener">UESP</a> · agrandie ×2</p>
+<p class="arc-credit">Image : « Coldharbour Arcanaeum Furnishing Pack », The Elder Scrolls Online (boutique à couronnes) · <a href="https://en.uesp.net/wiki/File:ON-crown_store-Coldharbour_Arcanaeum_Furnishing_Pack.jpg" target="_blank" rel="noopener">UESP</a> · agrandie ×2 pour le zoom</p>
 <div class="arc-etagere" id="arc-etagere" hidden role="dialog" aria-labelledby="arc-etagere-titre">
 <div class="arc-etagere-tete"><button type="button" class="arc-retour" data-arc-retour>${ico("arrow-left")}<span>La salle</span></button></div>
 <h2 id="arc-etagere-titre"></h2><p class="arc-etagere-sous"></p><ol class="arc-livres" id="arc-livres"></ol></div>
@@ -1117,7 +1117,7 @@ function arcanaeumVueSalle() {
   const kBande = Math.min(z.w / bw, z.h / bh), kCouvre = Math.max(z.w / ARC.W, z.h / ARC.H);
   // écran en hauteur (téléphone, tablette) : la salle remplit la moitié de la hauteur et on la fait glisser du doigt
   ARC.glisse = z.h > z.w;
-  const k = ARC.glisse ? Math.min(kCouvre, 0.6 * z.h / bh) : Math.min(kBande, kCouvre);
+  const k = ARC.glisse ? Math.min(kCouvre, 0.6 * z.h / bh) : Math.max(Math.min(kBande, kCouvre * 1.3), Math.min(kCouvre, kBande));
   const cx = ARC.glisse ? ARC.cxGlisse ?? 0.5 * ARC.W : 0.5 * ARC.W, cy = 0.53 * ARC.H;
   let tx = z.w / 2 - cx * k, ty = z.h / 2 - cy * k;
   // pas de vide au bord si l'image est assez grande
@@ -1172,6 +1172,7 @@ function arcanaeumOuvrir(id) {
   $("#arc-livres").innerHTML = series.map((s) => `<li><a href="#/serie/${encodeURIComponent(s.id)}"><span class="arc-vol">${s.volumes.length}</span><span><span class="s-titre">${esc(s.titre)}</span>${s.titre !== s.en ? `<span class="l-en" lang="en">${esc(s.en)}</span>` : ""}<span class="l-meta">${esc(jeuxDe(s).join(", "))}</span></span></a></li>`).join("");
   const et = $("#arc-etagere"); et.hidden = false; et.scrollTop = 0;
   window.BTSons?.jouer("ouvre", 200);
+  if (ARC.hdPrete && ARC.img) ARC.img.src = ARC.hd.src;
   arcanaeumAller(arcanaeumVueMeuble(m)).then(() => { if (ARC.ouvert === id) et.classList.add("visible"); });
   requestAnimationFrame(() => et.classList.add("visible"));
 }
@@ -1181,7 +1182,7 @@ function arcanaeumFermer() {
   const ar = $("#arcanaeum"); delete ar.dataset.ouvert;
   const et = $("#arc-etagere"); et.classList.remove("visible"); setTimeout(() => { if (!ARC.ouvert) et.hidden = true; }, 300);
   window.BTSons?.jouer("ferme", 200);
-  arcanaeumAller(arcanaeumVueSalle());
+  arcanaeumAller(arcanaeumVueSalle()).then(() => { if (!ARC.ouvert && ARC.img) ARC.img.src = "assets/illus/arcanaeum-2880.webp"; });
 }
 function arcanaeumBrancher() {
   ARC.ouvert = null; ARC.cxGlisse = null;
@@ -1212,9 +1213,11 @@ function arcanaeumBrancher() {
     if (e.target.closest("[data-arc-retour]")) { arcanaeumFermer(); return; }
     if (ARC.ouvert && !e.target.closest(".arc-etagere") && e.target.closest(".arc-scene")) arcanaeumFermer();
   });
-  // l'image haute définition (5760 px) remplace la 2880 dès qu'elle est prête
-  const img = $(".arc-image", ar), hd = new Image();
-  hd.onload = () => { img.src = hd.src; }; hd.src = "assets/illus/arcanaeum-5760.webp";
+  // l'original (2880 px, net) sert pour la salle ; la version agrandie (5760 px) seulement de près, sur un meuble
+  const img = $(".arc-image", ar);
+  ARC.img = img; ARC.hd = new Image(); ARC.hdPrete = false;
+  ARC.hd.onload = () => { ARC.hdPrete = true; if (ARC.ouvert) img.src = ARC.hd.src; };
+  setTimeout(() => { ARC.hd.src = "assets/illus/arcanaeum-5760.webp"; }, 1200);
   arcanaeumAller(arcanaeumVueSalle(), false);
   if (!ARC.obs && window.ResizeObserver) { ARC.obs = new ResizeObserver(() => arcanaeumCadrer(false)); }
   ARC.obs?.disconnect(); ARC.obs?.observe($("#arc-scene"));

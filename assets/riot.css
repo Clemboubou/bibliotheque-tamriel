@@ -211,7 +211,6 @@ h1, h2, h3 { font-family: var(--titre); }
 .ere-onglet[aria-pressed="true"] .ere-sigle { color: var(--encre); }
 .ere-nom { font: 700 .82rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); margin-top: .35rem; }
 .ere-meta { display: flex; flex-wrap: wrap; gap: 0 .4rem; font-size: .8rem; color: var(--encre-3); }
-.ere-n::after { content: " ·"; }
 
 /* ---------- Récit et fiches : deux colonnes décalées, sans cadre ---------- */
 .portes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 5rem; align-items: start; }

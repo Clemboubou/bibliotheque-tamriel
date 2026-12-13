@@ -173,35 +173,24 @@ ${sourcesHtml(b.sources)}
     const arcs = eres().map((er) => {
       const chs = E.d.chapitres.filter((c) => c.ere === er.id);
       if (!chs.length) return "";
-      const ea = etatArc(er.id);
       return `<section class="arc" aria-labelledby="arc-${er.id}">
 ${window.BTillus ? BTillus("ere-" + er.id, "illus-ere", "(min-width: 64rem) 55vw, 100vw") : ""}
-<div class="arc-tete"><h2 id="arc-${er.id}">${esc(er.nom)}</h2><span class="etat etat-${ea}">${ico(ETATS[ea].ico)}<span>${ETATS[ea].lib}</span></span></div>
+<div class="arc-tete"><h2 id="arc-${er.id}">${esc(er.nom)}</h2></div>
 <ol class="arc-liste">${chs.map((c) => {
-        const et = etatDe(c.id);
-        return `<li><a href="#/recit/${c.id}"><span class="ch-num">${c.ordre}</span><span class="ch-txt"><span class="ch-titre">${esc(c.titre)}</span><span class="ch-date">${esc(c.date.texte)}</span></span><span class="etat etat-${et}">${ico(ETATS[et].ico)}<span>${ETATS[et].lib}</span></span></a></li>`;
+        return `<li><a href="#/recit/${c.id}"><span class="ch-num">${c.ordre}</span><span class="ch-txt"><span class="ch-titre">${esc(c.titre)}</span><span class="ch-date">${esc(c.date.texte)}</span></span></a></li>`;
       }).join("")}</ol></section>`;
     }).join("");
     vue().innerHTML = `<div class="sommaire sommaire-recit"><div class="sommaire-gauche">
 <h1>L'histoire de Tamriel</h1>
 <p class="sommaire-intro">Du commencement du monde à la Quatrième Ère, dans l'ordre. Chaque phrase s'appuie sur les livres des jeux. Les mots soulignés ouvrent une fiche sans quitter la lecture.</p>
-${carteReprise()}
 ${frise("ancre")}
 <p class="sommaire-liens"><a href="#/entites">${ico("list-ordered")}<span>Toutes les fiches (personnages, lieux, dieux…)</span></a></p>
 </div><div class="sommaire-droite">
 ${arcs}
 <section class="legende" aria-labelledby="legende-titre"><h2 id="legende-titre">Ce que disent les badges</h2>
 <ul>${Object.entries(E.d.certitudes).map(([k, c]) => `<li>${badge(k)}<span>${esc(c.aide)}</span></li>`).join("")}</ul></section>
-<section class="progression" aria-labelledby="prog-titre"><h2 id="prog-titre">Ma progression</h2>
-<p>Elle reste dans ce navigateur. Pour la garder ou la changer d'ordinateur, enregistre-la dans un fichier.</p>
-<div class="prog-actions">
-<button type="button" class="bouton-fort" id="prog-exporter">${ico("download")}<span>Enregistrer dans un fichier</span></button>
-<label class="bouton-trait" id="prog-importer-lib">${ico("upload")}<span>Charger un fichier</span><input type="file" id="prog-importer" accept=".json,application/json" class="visuel-cache"></label>
-</div><p class="prog-message" id="prog-message" role="status"></p></section>
+
 </div></div>`;
-    const msg = (t) => { $("#prog-message").textContent = t; };
-    $("#prog-exporter").addEventListener("click", () => { try { exporter(); msg("Fichier enregistré."); } catch { msg("Enregistrement impossible dans ce navigateur."); } });
-    $("#prog-importer").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (f) importer(f, msg); e.target.value = ""; });
     scrollTo(0, 0);
   }
 
@@ -472,9 +461,9 @@ ${chapitres.map((c) => `<li><a href="#/recit/${c.id}"><span class="trouve-nom">$
   let ereChoisie = null, typeChoisi = "personnage";
   function frise(mode) {
     return `<nav class="frise" aria-label="Les six ères">${eres().map((er) => {
-      const n = E.d.chapitres.filter((c) => c.ere === er.id).length, ea = etatArc(er.id);
+      const n = E.d.chapitres.filter((c) => c.ere === er.id).length;
       const attr = mode === "choix" ? `data-ere-choix="${er.id}" aria-pressed="${er.id === ereChoisie}"` : `data-ere-ancre="${er.id}"`;
-      return `<button type="button" class="ere-onglet" data-ere="${er.id}" ${attr}><span class="ere-sigle">${esc(er.court)}</span><span class="ere-nom">${esc(er.nom)}</span><span class="ere-meta"><span class="ere-n">${n} chapitre${n > 1 ? "s" : ""}</span><span class="ere-etat">${ETATS[ea].lib}</span></span></button>`;
+      return `<button type="button" class="ere-onglet" data-ere="${er.id}" ${attr}><span class="ere-sigle">${esc(er.court)}</span><span class="ere-nom">${esc(er.nom)}</span><span class="ere-meta"><span class="ere-n">${n} chapitre${n > 1 ? "s" : ""}</span></span></button>`;
     }).join("")}</nav>`;
   }
   function majCockpit() {
@@ -496,7 +485,7 @@ ${chapitres.map((c) => `<li><a href="#/recit/${c.id}"><span class="trouve-nom">$
 <div class="portes">
 <section class="porte porte-recit" data-ere="${ereChoisie}" aria-labelledby="porte-recit">
   <div class="porte-tete"><h2 id="porte-recit">${ico("scroll-text")}<span>Le récit · ${esc(er.nom)}</span></h2><a class="porte-lien" href="#/recit">Tout le récit</a></div>
-  <ol class="porte-chapitres">${chs.map((c) => { const et = etatDe(c.id); return `<li><a href="#/recit/${c.id}"><span class="ch-num">${c.ordre}</span><span class="ch-txt"><span class="ch-titre">${esc(c.titre)}</span><span class="ch-date">${esc(c.date.texte)}</span></span><span class="etat etat-${et}">${ico(ETATS[et].ico)}<span>${ETATS[et].lib}</span></span></a></li>`; }).join("")}</ol>
+  <ol class="porte-chapitres">${chs.map((c) => `<li><a href="#/recit/${c.id}"><span class="ch-num">${c.ordre}</span><span class="ch-txt"><span class="ch-titre">${esc(c.titre)}</span><span class="ch-date">${esc(c.date.texte)}</span></span></a></li>`).join("")}</ol>
 </section>
 <section class="porte porte-fiches" aria-labelledby="porte-fiches">
   <div class="porte-tete"><h2 id="porte-fiches">${ico("book-text")}<span>Les fiches</span></h2><a class="porte-lien" href="#/entites">Les ${E.d.entites.length} fiches</a></div>
@@ -524,8 +513,7 @@ ${chapitres.map((c) => `<li><a href="#/recit/${c.id}"><span class="trouve-nom">$
   /* ------------------------------------------------------------------ */
   function majAccueil() {
     const zone = $("#accueil-reprise"); if (!zone || !E.pret) return;
-    const html = carteReprise();
-    const lire = html || `<a class="reprendre decouvrir" href="#/recit">${ico("scroll-text")}<span><span class="reprendre-lib">Lire l'histoire de Tamriel</span><span class="reprendre-ou">Du commencement à Bordeciel, en ${E.d.chapitres.length} chapitres</span></span>${ico("arrow-right")}</a>`;
+    const lire = `<a class="reprendre decouvrir" href="#/recit">${ico("scroll-text")}<span><span class="reprendre-lib">Lire l'histoire de Tamriel</span><span class="reprendre-ou">Du commencement à Bordeciel, en ${E.d.chapitres.length} chapitres</span></span>${ico("arrow-right")}</a>`;
     zone.innerHTML = `<div class="accueil-duo">${lire}<a class="porte-atlas" href="#/carte" aria-label="Atlas de Tamriel : explorer la carte">
 <div class="mini-carte" data-mini-carte aria-hidden="true"></div>
 <span class="porte-atlas-texte"><span class="porte-atlas-titre">${ico("map")}<span>Atlas de Tamriel</span></span><span class="porte-atlas-sous">Provinces, villes, continents</span></span></a></div>`;
